@@ -1,0 +1,27 @@
+素数前驱的最大素因子分布与总变差收敛
+Copyright 2026 Xinyi Yang
+本项目新增的源码与说明按 Apache License 2.0 发布，完整条款见 LICENSE。
+第三方材料保留原作者的版权、许可和署名。下列文件是本声明的组成部分。
+
+1. Predecessors/Hughes*.lean 及相关解析估计
+   Scott D. Hughes，chowla-shifted-primes-lean，v1.0.0
+   https://github.com/scottdhughes/chowla-shifted-primes-lean/tree/3bf815d9b2b0d058bfa353e9a12ff611e55888d8
+   原始声明见 credits/Hughes.txt。选取相关依赖，按证明次序合并，调整导入、
+   名称和证明步骤，适配 Lean 与 Mathlib 4.36.0。保留的数学输入由本项目逐项接入。
+
+2. LeanLabBV/
+   使用 Hughes 上述版本中 vendor/bv_goldbach 的相关依赖。上游源自 Steve Hubbard
+   的 GoldbachLean，包含 PrimeNumberTheoremAnd 及其他贡献。
+   署名和原始来源见 credits/GoldbachLean.txt、credits/Hughes.txt 及各文件头。
+
+3. Lib/、New/、GrhPort/
+   采用 Levent Alpöge 与 Claude 所作 GRH 证明的可读版。
+   Copyright 2026 Anthropic, PBC
+   https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/be5d3c90d9d543dd71ae14411457224cc815ac14/lean/Migrated/lsernau/grh-lean/grh_show_term
+   原始声明见 credits/GRH.txt 和 credits/ATTRIBUTION.md。保留至 New.grh 的依赖，
+   合并部分模块、调整导入和局部名称、消除歧义、设置编译参数并适配模块系统。
+   credits/ 中的声明描述各自的上游版本。原版文件位置和版本可能与本项目不同。
+
+4. 数学问题和背景资料
+   QED-M147 的来源及固定修订见 formalization.yaml。第一项命题按原问题的
+   数学定义重述。许可证不改变被引用的题库、论文或外部依赖的权利归属。

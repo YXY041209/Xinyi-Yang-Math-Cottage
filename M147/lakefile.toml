@@ -1,0 +1,30 @@
+name = "m147"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution"]
+fixedToolchain = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "LeanLabBV"
+globs = ["LeanLabBV.+"]
+
+[[lean_lib]]
+name = "PrimeAnalyticInput"
+roots = ["Lib", "GrhPort", "New"]
+globs = ["Lib.+", "GrhPort.+", "New.+"]
+moreLeanArgs = ["--tstack=400000", "-DautoImplicit=false", "-DrelaxedAutoImplicit=false", "-DmaxSynthPendingDepth=3", "-Dpp.unicode.fun=true", "-DmaxHeartbeats=4000000", "-Dbackward.proofsInPublic=true", "-Dbackward.privateInPublic=true"]
+
+[[lean_lib]]
+name = "Predecessors"
+globs = ["Predecessors.+"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

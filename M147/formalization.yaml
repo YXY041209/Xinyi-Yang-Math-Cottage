@@ -1,0 +1,120 @@
+version: "v0.4"
+project:
+  name: "素数前驱的最大素因子分布与总变差收敛"
+  description: >-
+    记 P(n) 为最大素因子，约定 P(1)=1。对不超过 X 的素数 p 与从 1 到 X 的正整数 n
+    分别均匀抽样。证明每个固定模数 q≥2 及每个与 q 互素的 a 都满足
+    P(p−1)≡a (mod q) 的概率趋于 1/φ(q)，这给出 QED-M147 的一般模数结论。
+    同时证明 P(p−1) 和 P(n) 的精确取值分布之间的总变差距离趋于零。
+    每个 X 可另选任意自然数子集，概率差的上确界依然趋于零。
+  authors: ["Xinyi Yang"]
+  responsible_maintainers: ["Xinyi Yang"]
+  license: Apache-2.0
+
+sources:
+  - title: "QED-M147 — Largest prime factor of p−1 in residue classes"
+    id: "https://github.com/floration/QED/blob/2ecbf561091d5399bf96b86df5c158e5a520f381/problems/QED-M147/Statement.lean"
+    type: other
+    relationship: formalizes
+    location: "OpenProblems.QEDM147.Claim"
+    note: >-
+      第一个结果按题意重述固定模数的计数问题。第二个结果将比较推广至所有最大素因子事件，
+      其优先权尚未确定。
+  - title: "Two-point Chowla and multiplicative functions at shifted primes"
+    authors: ["Scott D. Hughes"]
+    id: "https://arxiv.org/abs/2612.15815"
+    type: paper
+    relationship: adapts
+    location: "定理 12 的第二个估计与第 2 节"
+    note: >-
+      采用余因子比较、分区选取和筛权方法。为本项目所需的特例移植相关 Lean 声明，
+      由已形式化的解析输入消去余因子比较的假设。
+  - title: "Dirichlet L 函数在半平面内的无零性"
+    type: other
+    id: "https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/be5d3c90d9d543dd71ae14411457224cc815ac14/lean/Migrated/lsernau/grh-lean/grh_show_term"
+    relationship: adapts
+    location: "src/New/Reduction/OneSidedBound.lean 中的 New.grh"
+    note: >-
+      采用 Levent Alpöge 与 Claude 所作证明的可读版。该上游结果归原作者，
+      可读版的版权与归属见 credits/GRH.txt 和 credits/ATTRIBUTION.md。
+      这里复用其证明项来建立解析估计。
+
+related_formalizations:
+  - id: "https://github.com/floration/QED/blob/2ecbf561091d5399bf96b86df5c158e5a520f381/problems/QED-M147/Statement.lean"
+    relationship: adapts
+    note: "沿用其自然数样本、P(1) 与模数的约定，独立给出题面和证明。"
+  - id: "https://github.com/scottdhughes/chowla-shifted-primes-lean/tree/3bf815d9b2b0d058bfa353e9a12ff611e55888d8"
+    relationship: adapts
+    note: "移植余因子估计及随库提供的 LeanLabBV 相关部分，详见 NOTICE。"
+  - id: "https://github.com/CGandGameEngineLearner/goldbach-proofs/tree/be5d3c90d9d543dd71ae14411457224cc815ac14/lean/Migrated/lsernau/grh-lean/grh_show_term"
+    relationship: adapts
+    note: "移植自可读版的相关依赖，保留证明来源和改动说明。"
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11N25", "11N13", "11N37"]
+
+status:
+  scope: >-
+    两项定理分别见 Challenge.lean 和 Solution.lean。下列占位计数仅针对证明端，
+    Challenge 中刻意留出的两处待证项不计入。所用外部数学结论由源码中的证明项提供。
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: M147.residueClasses
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: M147.totalVariation_tendsto
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6", "OpenAI Codex（早期各轮的模型版本未逐一存档）"]
+      framework: "OpenAI Codex"
+      tool_setup: "Lean 4.36.0、Mathlib、Lean 策略和本地构建脚本。"
+      cost:
+        wall_time: "未完整统计"
+        spend_usd: "未统计"
+        hardware: "本地工作站"
+      prompting_notes: "从 QED-M147 题意出发，要求一般模数的无额外公理证明和最大素因子分布的一致比较。"
+  spend_usd: "未统计"
+  notes: >-
+    人类维护者提出研究目标、指定研究方向和验证要求并负责发布。
+    OpenAI Codex 实质参与数学推导、编写与修订 Lean 证明、移植、构建检查和文档整理。
+    上游的自动化贡献另见 NOTICE 和原作者的说明。
+fidelity:
+  divergences: >-
+    第一项与 QED-M147 沿用相同的自然数抽样和模数约定。第二项是对最大素因子
+    全部事件的推广。普通整数概率写作区间上的归一化指示函数之和。
+    两项都是定性极限，没有给出速率或完整素因子列表的阈值。
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    已在 Lean 4.36.0 上核对原长证明的两个目标和发布接口对应的公理。
+    原版 M147 有单独的内核重放记录。新模块布局的核验范围见 README。
+    尚无独立同行评议或 Palomar 登记结论，未主张优先权。
+
+alignment:
+  namespace: M147
+  statements:
+    - source: "QED-M147 的一般模数陈述"
+      lean: M147.residueClasses
+      module: Solution
+      status: proved
+      note: "每个固定的可逆剩余类都有所述极限。"
+    - source: "本项目中的最大素因子总变差陈述"
+      lean: M147.totalVariation_tendsto
+      module: Solution
+      status: proved
+      note: "每个样本量上分别对所有子集取上确界，故允许事件变化。"
+
+acknowledgements: "感谢题库、Lean、Mathlib 和 NOTICE 中所列第三方形式化的贡献者。"
