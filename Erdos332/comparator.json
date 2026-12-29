@@ -1,0 +1,26 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Registry332.sufficient",
+    "Registry332.criterion",
+    "Registry332.growth",
+    "Registry332.sharp",
+    "Registry332.packing",
+    "Registry332.branch",
+    "Registry332.sparse",
+    "Registry332.separation",
+    "Registry332.intervals",
+    "Registry332.capacity",
+    "Registry332.uniform",
+    "Registry332.joint",
+    "Registry332.waves",
+    "Registry332.arcs",
+    "Registry332.limit"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

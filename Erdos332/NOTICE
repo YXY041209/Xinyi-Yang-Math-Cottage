@@ -1,0 +1,10 @@
+复现图样计数与重复差集的有界间隙
+Xinyi Yang
+
+题面中关于重复差集和有界间隙的表述与定义参考下列 Apache-2.0 项目。
+Formal Conjectures, FormalConjectures/ErdosProblems/332.lean
+Copyright 2025 The Formal Conjectures Authors.
+https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/332.lean
+
+本项目在独立模块内改写了集合定义和半开区间表述，给出复现图样条件、
+证明及附加定理。原题库作者未对这些结果作出背书。

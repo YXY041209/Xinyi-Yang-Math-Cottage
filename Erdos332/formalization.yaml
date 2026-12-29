@@ -1,0 +1,181 @@
+version: "v0.4"
+project:
+  name: "复现图样计数与重复差集的有界间隙"
+  description: >-
+    对自然数集合 A，研究有无穷多对表示的整数差所组成的集合 D(A)。
+    证明 D(A) 的间隙有界当且仅当存在正整数 L、k，使任意 k 个不交的长 L
+    区间上有超过 k(2^L−1) 个可平移至 A 中任意远处的非空子集。
+    给出固定参数的最优整数阈值、二次增长与有限平移判据、数位模型的分支阈值、
+    零上 Banach 密度例族和同差集的计数分离。另证明局部区间计数的分类、
+    倒数和与统一间隙界的精确判据、有限交的共同间隙界，以及共同局部波的
+    弧长上确界等于公共重复差集的下均匀密度和最稀窗口密度的极限。
+  authors: ["Xinyi Yang"]
+  responsible_maintainers: ["Xinyi Yang"]
+  license: Apache-2.0
+
+sources:
+  - title: "复现图样计数判据、局部计数分类与共同局部波的弧长公式"
+    type: original-proof
+    relationship: other
+    location: "本项目的 Challenge.lean、Solution.lean 与 notes/ 中的数学说明"
+    note: >-
+      本条标识在本项目中提出并形式化的具体定理组。中文稿由本项目的推导整理而成。
+      这是该项目拟首次公开的陈述，文献中的优先权与新颖性尚未确定。
+  - title: "Old and New Problems and Results in Combinatorial Number Theory"
+    authors: ["Paul Erdős", "Ronald L. Graham"]
+    type: book
+    id: "https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=46"
+    location: "Monographies de L’Enseignement Mathématique 28 (1980)，印刷页 50"
+    relationship: background
+    note: "提出重复差间隙的条件问题及相关的密度、倒数和问题。书中未指定本项目的图样条件。"
+  - title: "Erdős Problem #332"
+    type: web discussion
+    id: "https://www.erdosproblems.com/332"
+    contributors:
+      - name: "Thomas F. Bloom"
+        role: editor
+    relationship: background
+    note: "题号和问题出处。命题细节以原著及下列公开形式化题面为参照。"
+  - title: "On Infinite-Difference Sets"
+    authors: ["C. L. Stewart", "R. Tijdeman"]
+    type: paper
+    id: "https://doi.org/10.4153/CJM-1979-085-6"
+    location: "Canadian Journal of Mathematics 31 (1979), 897–910，定理 1、2"
+    relationship: background
+    note: "正上渐近密度与共同重复差集的经典背景。证明没有将该文结论作为公理。"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/332.lean#L28-L52"
+    relationship: adapts
+    note: >-
+      采用单向题面及其自然数有序对、整数差和半开区间约定。
+      本项目单独定义具体的图样条件，证明充分性、逆命题及其他列出的结果。
+      未导入题库的待证声明，也未声称覆盖题库中另列的其他变体。
+
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: ["11B05"]
+
+status:
+  scope: >-
+    登记范围为 comparator.json 中的 15 项陈述。解答内全部采用通常的 Lean 类型论基础，
+    公理限于下列三项。Challenge 中只为待比较的定理保留占位，所有定义都有确定值。
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: Registry332.sufficient
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: Registry332.criterion
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: Registry332.growth
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: Registry332.sharp
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: Registry332.packing
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: Registry332.branch
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: Registry332.sparse
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: Registry332.separation
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: Registry332.intervals
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: Registry332.capacity
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: Registry332.uniform
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: Registry332.joint
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: Registry332.waves
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: Registry332.arcs
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: Registry332.limit
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["OpenAI Codex（早期各轮使用的完整模型版本未逐一存档）"]
+      tool_setup: >-
+        人工提出问题和研究要求。AI 参与候选条件、数学推导、构造、证明书写、
+        Lean 形式化、调试和自然语言证明整理。未把早期阶段归为纯人工证明。
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: >-
+        将已有 Lean 源码改为公开模块，构造独立题面和解答、证明接口及登记材料，
+        并使用本机 Lean 4.36.0、Mathlib、Lake、PowerShell 与 Python 检查。
+  notes: >-
+    Xinyi Yang 提出研究目标、指定验证范围与整理要求并提供署名。
+    AI 实质性参与研究与撰稿。模型不列为作者或责任维护者。
+
+fidelity:
+  divergences: >-
+    开放式问题的条件由本项目指定。登记的充要性针对这个具体选择。
+    计数条件包含全称量词和任意远处的复现，未给出有限输入算法。
+    最优性限于所述参数和模型。共同弧长取上确界。作者未据此宣称题库已认可解答。
+    文献首创性未知。详细量词、退化情形和来源见 README.md。
+
+review:
+  status: self-assessed
+  reviewers: []
+  notes: >-
+    已完成本地编译、公开陈述与所用定义的逐项比对、依赖公理检查及空环境内核重放。
+    审核工具由参与整理的 AI 编写，没有独立同行审稿或第三方复核记录。
+    本地核验未运行 Palomar 的受保护 Comparator 流程，也未确认外部登记。
+
+alignment:
+  namespace: Registry332
+  statement_file: Challenge.lean
+  proof_file: Solution.lean
+  statement_map: "README.md 中的命题对照表按声明名逐项列出数学含义与适用范围。"
+  limits: "候选条件的学术价值和对开放问题的评价由读者判断。"
