@@ -1,0 +1,14 @@
+name = "collatz_three_results"
+version = "3.0.0"
+defaultTargets = ["Solution", "Challenge"]
+fixedToolchain = true
+
+[[lean_lib]]
+name = "Results"
+globs = ["Results.+"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

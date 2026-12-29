@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "CollatzResults.weightedHeight",
+    "CollatzResults.weightedBlocks",
+    "CollatzResults.classification",
+    "CollatzResults.localDrop",
+    "CollatzResults.thresholds",
+    "CollatzResults.orbitHeight",
+    "CollatzResults.orbitBlocks",
+    "CollatzResults.dyadicWindow"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

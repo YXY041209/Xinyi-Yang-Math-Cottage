@@ -1,0 +1,168 @@
+version: "v0.4"
+project:
+  name: "Collatz 有限轨道的奇偶权重秩、受限悖论段分类与真实高度汉克尔秩"
+  description: >-
+    设 X₀=x，偶数除以 2，奇数取 (3Xᵢ+1)/2。对非负整数 p、K，
+    若 2^(10p)<x≤2^K，则在末下标 K+8p+1 以内，可取到一个连续的
+    (p+1) 阶满秩权重方阵，每项为相应子段中以 3 为底、以偶步数为指数的幂。
+    若 2^(64p)<x≤2^K，则在末下标 K+32p 以内，可取到一个连续的
+    (p+1) 阶可逆真实高度汉克尔方阵。对 x=2^K 且 1≤p≤K，后一种方阵
+    的最早末下标恰为 K+p。两种秩界均附有对应的有限整数递推起点上界。
+    对 x>2、前 n 步奇步数 g 满足 3^g<2^n 且 Xₙ≥x 的段，若所有
+    0≤i≤j≤n 均满足 Xᵢ≤3Xⱼ，则 (x,n) 恰为 (9,8) 或 (18,8)。
+    另给出其他悖论段的短回落见证及不超过 3 的非负有理回落比阈值分类。
+    结论限于有限前缀，不证明原始 Collatz 猜想。
+  authors: ["Xinyi Yang"]
+  responsible_maintainers: ["Xinyi Yang"]
+  license: Apache-2.0
+
+sources:
+  - title: "有限 Collatz 轨道上的两类显式秩下界与单向三倍限制下的穷尽分类"
+    type: original-proof
+    relationship: other
+    authors: ["Xinyi Yang"]
+    location: "Challenge.lean、Solution.lean、Results/ 和 notes/ 下的三组中英文证明"
+    note: >-
+      本仓库将本项目在同一研究过程中形成的定理、推导与形式证明一并公开。
+      这个来源标记针对这里具体的量词、窗口、分类条件与结论，不主张
+      发现两个已知实例或取得全球优先权。先前项目内的三个独立版本保留在 Results/。
+  - title: "Paradoxical behavior in Collatz sequences"
+    authors: ["Olivier Rozier", "Claude Terracol"]
+    id: "https://arxiv.org/abs/2502.00948v5"
+    type: paper
+    relationship: background
+    location: "定义 1.1、定理 1.3 和 5.3、附录 C 第 23–24 页"
+    note: >-
+      使用同一种压缩步和悖论段问题。第 23 页已列两例。此处独立证明
+      附加有向回落限制下全部起点和长度的穷尽性，没有采用该文的计算结果作公理。
+  - title: "rStation Collatz 公开稿第 410 号"
+    id: "https://rstation.ai/problems/collatz/papers/410"
+    type: paper
+    relationship: background
+    location: "§1 定理 1、3、4"
+    note: "对照多通道汉克尔秩、对齐词典假设和整数归一化。"
+  - title: "rStation Collatz 公开稿第 413 号"
+    id: "https://rstation.ai/problems/collatz/papers/413"
+    type: paper
+    relationship: background
+    location: "§§1–3，尤其 §3 引理 2"
+    note: "对照小整数滤波和特殊根消除。本文在正向有限窗口中利用两组相邻行恒等式。"
+  - title: "rStation Collatz 公开稿第 173 号"
+    id: "https://rstation.ai/problems/collatz/papers/173"
+    type: paper
+    relationship: background
+    location: "§1"
+    note: "比较有限子词数与带权矩阵的列无关。"
+  - title: "rStation Collatz 公开稿第 181 号"
+    id: "https://rstation.ai/problems/collatz/papers/181"
+    type: paper
+    relationship: background
+    location: "§3 定理 4 及式 (5)"
+    note: "对照高起点固定高度带的退出估计。本项目不引用该稿的外部计算或对数界作证明前提。"
+  - title: "rStation Collatz 公开稿第 231 号"
+    id: "https://rstation.ai/problems/collatz/papers/231"
+    type: paper
+    relationship: background
+    location: "§2 定理 2"
+    note: "对照有限搜索区间。这里的整棵筛选树在 Lean 内核中判定。"
+  - title: "rStation Collatz 公开稿第 106 号"
+    id: "https://rstation.ai/problems/collatz/papers/106"
+    type: paper
+    relationship: background
+    location: "§1 定理 1–3、§4 命题 8、§5 命题 9、§§6–7"
+    note: "对照奇点采样、根条件与无限递推。本项目的有限窗口直接使用逐次压缩的高度。"
+
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11B37", "11B83"]
+
+status:
+  scope: >-
+    比对范围为 comparator.json 中的八条定理。题面独立陈述八条目标，
+    每条各用一个标准占位。下面的零缺口计数仅指解答侧，含 Solution.lean
+    和 Results/ 三个模块。解答不导入题面，未自设公理。
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: CollatzResults.weightedHeight
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: CollatzResults.weightedBlocks
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: CollatzResults.classification
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: CollatzResults.localDrop
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: CollatzResults.thresholds
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: CollatzResults.orbitHeight
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: CollatzResults.orbitBlocks
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: CollatzResults.dyadicWindow
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["OpenAI Codex（早期模型的逐次版本未完整记录）"]
+      tool_setup: >-
+        早期研究中 AI 实质性参与推导、证明书写、Lean 形式化、调试与数值核查。
+        项目保留三个自包含的完整证明，不将自动生成的证明归为纯手工成果。
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: >-
+        参与真实轨道线性窗口推导、双语证明、审校、模块化、统一题面和衔接引理。
+        本地使用 Lean 4.36.0、Lake、Lean 内核、con-ron 和 Python 进行核验。
+  notes: >-
+    Xinyi Yang 指定研究目标、核查标准和发表范围，授权以本人名义发布与维护。
+    AI 的贡献涵盖数学论证和代码。没有将模型列为人类作者或维护者。
+
+fidelity:
+  divergences: >-
+    满秩在 Lean 中表为整数右核平凡，与整矩阵在有理数域上列无关等价。
+    真实高度使用正向压缩步，不能与第一项的偶步权重混用。第三项线性上界
+    采用比早期二次窗口更高的起点门槛，不保证给定有限关系无限延拓。
+    分类只覆盖有序端点条件，短回落界用子段起点。有理阈值由整数交叉相乘定义。
+    第二项纸面幂间距用积分，形式证明用有理有限和。有限证书和形式证明的中间界
+    有区别，见 README.md。没有对原始 Collatz 猜想作结论。
+
+review:
+  status: self-assessed
+  reviewers: []
+  notes: >-
+    本地构建后在分离环境中逐项比对了题面与解答，核对公理并以信任级别 0 重放。
+    对本地生成的导出执行了无 Linux 沙箱的 Lake Comparator 比对与 con-ron 独立内核检查。
+    这些是项目自身的技术核验，没有独立同行评审或 Palomar 正式登记的含义。
+
+alignment:
+  namespace: CollatzResults
+  statement_file: Challenge.lean
+  proof_file: Solution.lean
+  statement_map: "README.md 的命题表列出全部八项目标和对应证明。"
