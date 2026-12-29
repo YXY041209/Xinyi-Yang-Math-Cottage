@@ -20,14 +20,14 @@
 
 [结论与证明思路](./M147/README.md) · [一致转移](./M147/Predecessors/LongUniformCheck.lean) · [第三方贡献](./M147/credits/ATTRIBUTION.md)
 
-### [短区间指数和与带权行列式方程](./palomar-number-theory/)
+### [短区间指数和与带权行列式方程](./KloostermanMomentsAndDeterminantSums/)
 
 这个目录包含两个独立项目，各有一篇中文论文和一套 Lean 证明。
 
 | 研究问题 | 中文论文 | 论文源码 |
 | --- | --- | --- |
-| [短区间 Kloosterman 和的四、六、八阶联合矩上界反例](./palomar-number-theory/moments/) | [PDF](./palomar-number-theory/moments/paper/article.pdf) | [LaTeX](./palomar-number-theory/moments/paper/article.tex) |
-| [莫比乌斯截断行列式和的受限均方与统一例外集](./palomar-number-theory/determinant/) | [PDF](./palomar-number-theory/determinant/paper/article.pdf) | [LaTeX](./palomar-number-theory/determinant/paper/article.tex) |
+| [短区间 Kloosterman 和的四、六、八阶联合矩上界反例](./KloostermanMomentsAndDeterminantSums/moments/) | [PDF](./KloostermanMomentsAndDeterminantSums/moments/paper/article.pdf) | [LaTeX](./KloostermanMomentsAndDeterminantSums/moments/paper/article.tex) |
+| [莫比乌斯截断行列式和的受限均方与统一例外集](./KloostermanMomentsAndDeterminantSums/determinant/) | [PDF](./KloostermanMomentsAndDeterminantSums/determinant/paper/article.pdf) | [LaTeX](./KloostermanMomentsAndDeterminantSums/determinant/paper/article.tex) |
 
 ## 对照 Lean 证明
 
@@ -38,11 +38,11 @@
 | [Collatz 有限轨道](./CollatzThreeResults/README.md) | [题面](./CollatzThreeResults/Challenge.lean) | [证明](./CollatzThreeResults/Solution.lean) | [记录](./CollatzThreeResults/formalization.yaml) |
 | [Erdős 第 332 题](./Erdos332/README.md) | [题面](./Erdos332/Challenge.lean) | [证明](./Erdos332/Solution.lean) | [记录](./Erdos332/formalization.yaml) |
 | [QED-M147 与总变差收敛](./M147/README.md) | [题面](./M147/Challenge.lean) | [证明](./M147/Solution.lean) | [记录](./M147/formalization.yaml) |
-| [Kloosterman 和的联合矩](./palomar-number-theory/moments/README.md) | [题面](./palomar-number-theory/moments/Challenge.lean) | [证明](./palomar-number-theory/moments/Solution.lean) | [记录](./palomar-number-theory/moments/formalization.yaml) |
-| [行列式和的受限均方](./palomar-number-theory/determinant/README.md) | [题面](./palomar-number-theory/determinant/Challenge.lean) | [证明](./palomar-number-theory/determinant/Solution.lean) | [记录](./palomar-number-theory/determinant/formalization.yaml) |
+| [Kloosterman 和的联合矩](./KloostermanMomentsAndDeterminantSums/moments/README.md) | [题面](./KloostermanMomentsAndDeterminantSums/moments/Challenge.lean) | [证明](./KloostermanMomentsAndDeterminantSums/moments/Solution.lean) | [记录](./KloostermanMomentsAndDeterminantSums/moments/formalization.yaml) |
+| [行列式和的受限均方](./KloostermanMomentsAndDeterminantSums/determinant/README.md) | [题面](./KloostermanMomentsAndDeterminantSums/determinant/Challenge.lean) | [证明](./KloostermanMomentsAndDeterminantSums/determinant/Solution.lean) | [记录](./KloostermanMomentsAndDeterminantSums/determinant/formalization.yaml) |
 
 ## 来源与许可
 
 本合集按原仓库的主分支版本收录。各目录保留原有的许可证、第三方署名和研究范围说明。引用时可通过下列固定版本查阅原始提交及其历史。
 
-[CollatzThreeResults @ b7441e1](https://github.com/YXY041209/CollatzThreeResults/tree/b7441e13134275740bd4fcc2ac391363983f2410) · [Erdos332 @ 3f1687d](https://github.com/YXY041209/Erdos332/tree/3f1687db192fb096aa0cf28104fac20d97239d55) · [M147 @ 714d590](https://github.com/YXY041209/M147/tree/714d59023f0875b09ba1a656226f1c2a9b5de269) · [palomar-number-theory @ c6e204c](https://github.com/YXY041209/palomar-number-theory/tree/c6e204c0d149f2df6e63099a8c09bb1211a144a6)
+[CollatzThreeResults @ b7441e1](https://github.com/YXY041209/CollatzThreeResults/tree/b7441e13134275740bd4fcc2ac391363983f2410) · [Erdos332 @ 3f1687d](https://github.com/YXY041209/Erdos332/tree/3f1687db192fb096aa0cf28104fac20d97239d55) · [M147 @ 714d590](https://github.com/YXY041209/M147/tree/714d59023f0875b09ba1a656226f1c2a9b5de269) · [KloostermanMomentsAndDeterminantSums @ c6e204c](https://github.com/YXY041209/palomar-number-theory/tree/c6e204c0d149f2df6e63099a8c09bb1211a144a6)
