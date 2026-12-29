@@ -1,0 +1,245 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=windows,scheme=plain]{ctexart}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,fancyhdr,xcolor}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\definecolor{ink}{RGB}{25,53,75}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1pt}
+\linespread{1.12}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\ctexset{section={name={},number=\arabic{section},format=\large\bfseries\color{ink},aftername=\quad,beforeskip=14pt,afterskip=8pt},
+subsection={format=\normalsize\bfseries,aftername=\quad,beforeskip=10pt,afterskip=5pt}}
+\newtheoremstyle{zh}{7pt}{6pt}{\normalfont}{0pt}{\bfseries\color{ink}}{.}{0.6em}{}
+\theoremstyle{zh}
+\newtheorem{thm}{定理}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{prop}[thm]{命题}
+\newtheorem{cor}[thm]{推论}
+\renewcommand{\proofname}{证明}
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+\topsep=5pt\trivlist\item[\hskip\labelsep\bfseries #1.]\ignorespaces}{\popQED\endtrivlist}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\arraystretch}{1.16}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\shorttitle}
+\fancyhead[R]{\small\color{ink}解析数论}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\papertitle}[1]{%
+\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries\color{ink}#1\par}\vspace{6pt}
+{\small Xinyi Yang}\end{center}\vspace{3pt}}
+\newenvironment{zhabstract}{\begin{list}{}{\leftmargin=1.5em\rightmargin=1.5em}
+\item\small\noindent\textbf{摘\quad 要}\quad}{\end{list}\vspace{2pt}}
+\newcommand{\shorttitle}{短区间 Kloosterman 和的联合矩}
+\hypersetup{pdftitle={短区间 Kloosterman 和三个显式联合矩上界的反例},pdfauthor={Xinyi Yang}}
+\newcommand{\av}{\mathbb E^{*}}
+\begin{document}
+\papertitle{短区间 Kloosterman 和三个显式联合矩上界的反例}
+
+\begin{zhabstract}
+设 $p$ 为素数，$128\le H\le\sqrt p$ 为偶数。对以 $p/2$ 为中心的 $H$ 个连续整数，
+考虑线性系数遍历 $\Fp$、逆元系数遍历 $\Fp^\times$ 时不完全 Kloosterman 和的绝对矩。
+我们证明四、六、八阶矩分别严格大于 $2H^2$、$13.3H^3$、$48.492H^4$。
+同一个区间因而同时排除了 Ebadi 预印本第二版中三个显式数值上界。
+证明先数出不同相反数对的贡献，再用逐行 Parseval 等式扣除逆元系数为零的一行。
+一个三项多项式不等式把六阶下界传递到八阶，使整个论证在 $H\le\sqrt p$ 的范围内成立。
+\par\smallskip\noindent\textbf{关键词}\quad 不完全 Kloosterman 和；联合矩；加性正交性；对称区间
+\par\noindent\textbf{2020 数学主题分类}\quad 11L05，11L07
+\end{zhabstract}
+
+\section{平均方式与主要结论}
+令 $e_p(t)=\exp(2\pi i\widetilde t/p)$，其中 $\widetilde t$ 是 $t\in\Fp$ 的任意整数代表元。
+把整数区间 $I\subseteq[1,p-1]$ 视作 $\Fp^\times$ 的子集，写
+\begin{equation}\label{eq:mom}
+ S(a,b)=\sum_{x\in I}e_p(ax+bx^{-1}),\qquad
+ M_{2k}(I;p)=\frac{1}{p(p-1)}\sum_{a\in\Fp}\sum_{b\in\Fp^\times}|S(a,b)|^{2k}.
+\end{equation}
+以下用 $\av$ 表示式 \eqref{eq:mom} 中的平均，用 $\mathbb E$ 表示 $(a,b)$ 在 $\Fp^2$ 上的均匀平均。
+只从第二个参数中去掉零点会改变矩的精确数值。
+
+\begin{thm}\label{th:main}
+设 $H=2n$，$n\ge64$，$p$ 是满足 $p\ge H^2$ 的任意素数。取
+\[
+ c=\frac{p+1}{2},\qquad I=\{c-n,c-n+1,\ldots,c+n-1\}.
+\]
+则 $I\subseteq[1,p-1]$，$8H\le p-1$，并且
+\begin{equation}\label{eq:strong}
+ M_4>2H^2,\qquad M_6>\frac{133}{10}H^3,\qquad
+ M_8>\frac{12123}{250}H^4.
+\end{equation}
+\end{thm}
+
+\noindent\textbf{与文献的比对.}\quad
+本文逐项比较的是 Ebadi 的预印本 \cite[定理 11.2，第 49--50 页]{E}，版本为
+2026 年 12 月 14 日的 v2。令 $H_p$ 为区间内与 $p$ 互素的整数个数。
+该处第 (i)、(ii) 项分别给出
+\begin{equation}\label{eq:old}
+ M_4\le 2H_p^2-H_p+\frac{H_p^2}{p-1},\qquad
+ M_6\le 6H_p^3+\frac{6H_p^3}{p-1}\le13H^3.
+\end{equation}
+第 (iii) 项在 $r=4$、$p\ge11$ 时附有 $48H^4$ 的显式数值说明。
+对于该说明，本文考察其作为绝对上界 $M_8\le48H^4$ 的读法。
+定理 \ref{th:main} 中 $I=(N,N+H]\cap\Z$，其中 $N=c-n-1$，故 $H_p=H$。
+又 $p-1\ge8H$，从而 $H^2/(p-1)\le H/8$。
+式 \eqref{eq:strong} 同时严格超过式 \eqref{eq:old} 的两个上界及上述八阶阈值。
+取权重恒为 $1$ 时，\cite[定理 11.3(i) 的证明，第 52 页]{E} 中的
+六阶显式估计 $13L^3$ 也归结为 $13H^3$，这里 $L$ 为权重的平方和。
+
+四阶的较粗上界 $3H^2$ 与本文结论相容。对固定 $k$，这里的下界也与
+$M_{2k}\ll_{k,\eps}p^\eps H^k$ 相容，故本文对后一类数量级命题不作否定结论。
+文献 \cite[第 50 页]{E} 的四阶证明本身已经注意到和为零的特殊情形。
+Kowalski 与 Sawin \cite[定理 1.5 的证明，第 16 页]{KS} 在研究两参数都非零的平均时，
+也单独处理了相反数对。对于一般中心对称频谱，把若干相反数对的排列作为对角贡献来计数
+有标准先例，例如 \cite[\S 2.2]{WY}。本文的贡献在于给出同一连续区间上的三个严格不等式，
+把去掉 $b=0$ 的代价控制到足以覆盖整个平方根范围，并据此确定上述显式估计失效的范围。
+
+\section{相反数对与零频的扣除}
+
+\begin{lem}\label{lem:pair}
+设 $p$ 为奇素数，$I=-I\subseteq\Fp^\times$，$|I|=H=2n$。对 $1\le k\le n$，有
+\begin{equation}\label{eq:pair}
+ \mathbb E|S|^{2k}\ge A_k(n):=(2k)!\binom nk
+  =(2k-1)!!\prod_{j=0}^{k-1}(H-2j).
+\end{equation}
+\end{lem}
+\begin{proof}
+写 $v(x)=(x,x^{-1})$，则 $v(-x)=-v(x)$。相反数对应的两个指数项互为共轭，
+所以 $S(a,b)$ 是实数。展开 $S^{2k}$，对 $a,b$ 分别使用
+$p^{-1}\sum_{a\in\Fp}e_p(at)=\ind_{t=0}$，得到
+\[
+ \mathbb E|S|^{2k}
+ =\#\{(x_1,\ldots,x_{2k})\in I^{2k}: v(x_1)+\cdots+v(x_{2k})=0\}.
+\]
+集合 $I$ 分成 $n$ 个二元集 $\{x,-x\}$。任选其中 $k$ 个不同的二元集，
+将所得 $2k$ 个互不相同的元素任意排序，均得一个解。由序列的元素集合可以恢复选中的二元集，
+故每个解在这项计数中只出现一次。其余解的贡献非负。最后一个等式由阶乘公式得到。
+\end{proof}
+
+\begin{lem}\label{lem:line}
+对任意 $I\subseteq\Fp^\times$ 及 $b\in\Fp$，记 $H=|I|$，则
+\begin{equation}\label{eq:line}
+ \sum_{a\in\Fp}|S(a,b)|^2=pH,\qquad M_2=H.
+\end{equation}
+若 $I$ 还满足引理 \ref{lem:pair} 的条件，则
+\begin{equation}\label{eq:remove}
+ M_{2k}\ \ge\ \frac{p}{p-1}\left(A_k(n)-\frac{H^{2k-1}}p\right)
+ \qquad(1\le k\le n).
+\end{equation}
+\end{lem}
+\begin{proof}
+展开平方模后对 $a$ 求和，只有 $x-y=0$ 的项保留，每项给出 $p$；
+再对 $b\ne0$ 平均即得 $M_2$。由于 $|S(a,0)|\le H$，
+\[
+ \sum_{a\in\Fp}|S(a,0)|^{2k}
+ \le H^{2k-2}\sum_{a\in\Fp}|S(a,0)|^2=pH^{2k-1}.
+\]
+将此式代入恒等式
+$p(p-1)M_{2k}=p^2\mathbb E|S|^{2k}-\sum_a|S(a,0)|^{2k}$
+并用引理 \ref{lem:pair} 即得结论。
+\end{proof}
+
+\section{主定理的证明}
+
+\begin{proof}[定理 \ref{th:main} 的证明]
+由 $H\ge128$ 和 $p\ge H^2$ 得 $p$ 为奇素数、$8H\le p-1$ 且 $n<c$。
+区间端点之和为 $2c-1=p$，左端点至少为 $1$，所以右端点至多为 $p-1$，
+并且 $x\mapsto p-x$ 在 $I$ 上没有不动点。可以应用两个引理。
+
+当 $k=2$ 时，式 \eqref{eq:remove} 的括号内至少为
+$3H(H-2)-H=3H^2-7H>2H^2$。
+当 $k=3$ 时，扣除项至多为 $H^3$，故
+\begin{align*}
+ \frac{M_6}{H^3}
+ &\ge \frac p{p-1}\left(15\Big(1-\frac2H\Big)\Big(1-\frac4H\Big)-\frac{H^2}p\right)\\
+ &\ge\frac p{p-1}\left(15\cdot\frac{63}{64}\cdot\frac{62}{64}-1\right)
+ =\frac p{p-1}\,\frac{27247}{2048}>\frac{133}{10}.
+\end{align*}
+对八阶矩，直接使用式 \eqref{eq:remove} 会引入 $H^7/p$，当 $p$ 接近 $H^2$ 时该项过大。
+改取 $u=|S|^2/H$。由 $u\ge0$ 及下列恒等式，
+\[
+ 0\le u\left(u-\frac{18}5\right)^2\left(u+\frac95\right)
+   =u^4-\frac{27}5u^3+\frac{2916}{125}u,
+\]
+取 $\av$ 平均，代入 $\av u=1$ 和刚证得的六阶下界，得到
+\[
+ \frac{M_8}{H^4}\ge \frac{27}{5}\frac{M_6}{H^3}-\frac{2916}{125}
+ >\frac{27}5\frac{133}{10}-\frac{2916}{125}
+ =\frac{12123}{250}>48.
+\]
+这就给出了三项断言。
+\end{proof}
+
+\section{计数中两处需要区分的情形}
+\subsection{四阶矩的精确核算}
+为看清 $2H^2$ 与 $3H^2$ 的区别，仍取定理 \ref{th:main} 的区间。
+展开 $|S|^4$ 得到的全平均等于
+$x+y=z+t$、$x^{-1}+y^{-1}=z^{-1}+t^{-1}$ 在 $I^4$ 中的解数，两式均在 $\Fp$ 中理解。
+若公共和 $s\ne0$，则 $s/(xy)=s/(zt)$ 强迫 $xy=zt$，故两对元素仅差排列。
+全部排列型解共 $2H^2-H$ 个，其中 $2H$ 个满足 $s=0$。
+若 $s=0$，两对可分别任取 $(x,-x)$ 和 $(z,-z)$，恰得 $H^2$ 个解。
+所以全平均等于 $3H^2-3H$。
+
+另一方面，$p^{-1}\sum_a|S(a,0)|^4$ 只计第一个等式。
+因 $2(H-1)<p$，同余等价于整数等式。两数和的表示次数依次为
+$1,2,\ldots,H-1,H,H-1,\ldots,1$，故该平均为
+$H^2+2\sum_{j=1}^{H-1}j^2=(2H^3+H)/3$。代回得到
+\begin{equation}\label{eq:exact}
+ M_4=\frac{p(3H^2-3H)-(2H^3+H)/3}{p-1}.
+\end{equation}
+特别地，$M_4<3H^2$，且沿 $H\to\infty$、$p\ge H^2$ 有 $M_4/H^2\to3$。
+由此可见，把特殊和 $s=0$ 的所有解压缩成排列型解，会漏掉 $H^2-2H$ 个有序四元组。
+
+\subsection{六阶矩中固定一个坐标的代价}
+固定左侧三元组，记其元素和与逆元和为 $s,u$，右侧为 $(z,v,w)$。
+令 $t=vw$。由 $v+w=s-z$ 与 $z^{-1}+v^{-1}+w^{-1}=u$ 消去 $v+w$，得到
+\[
+ t(1-uz)=z(z-s).
+\]
+若 $1-uz\ne0$，给定 $z$ 后确实至多有两个有序对 $(v,w)$。
+这一步仍须对 $z$ 求和，单靠二次方程不能给出每个左侧三元组只有常数个右侧三元组的结论。
+若左侧为 $(x,-x,y)$，取 $z=y$，方程两边均为零，此时 $(v,w)=(v,-v)$ 可任取。
+这后一族含有公共坐标，在先剔除公共坐标的论证中应单独计入。
+以上两点解释了局部计数的限制。定理 \ref{th:main} 直接估计原平均，因而不依赖对各类解作上界分配。
+
+\section*{形式化证明}
+附件采用 Lean 4.36.0 与相应版本的 Mathlib。主定理和所需引理均位于
+\code{ShortMoments} 命名空间。
+\code{IntervalFamily.lean} 中的 \code{joint} 实现式 \eqref{eq:mom} 的平均。
+\code{PairMoment.lean} 的 \code{full_bounds} 通过逐次加入一对相反频率，
+对所需低阶矩建立引理 \ref{lem:pair} 的下界。其递推来自
+$A_k(n+1)-A_k(n)=(2k)(2k-1)A_{k-1}(n)$，其中 $A_0(n)=1$。
+\code{UniformRange.lean} 中的 \code{parseval_line}、\code{zero_line} 和 \code{raw_poly}
+分别处理逐行二阶矩、扣除项及三项不等式。
+\code{uniform_range} 给出定理 \ref{th:main}，\code{simultaneous} 给出同一区间对三个数值阈值的严格违反。
+一般 $k$ 的组合解释、式 \eqref{eq:exact} 及文献比对是正文中的补充论证，不在这两条形式化定理的断言内。
+
+\begin{thebibliography}{9}
+\bibitem{E} H. Ebadi.
+Hooley's hypothesis $R^*$ beyond the P\'olya--Vinogradov barrier: Dipole energy, $\mathrm{SL}_4$-monodromy, direct moment estimates, and conditional square-root cancellation.
+\arx{2612.16798v2}, 2026, \S 11.
+\bibitem{KS} E. Kowalski, W. F. Sawin.
+Kloosterman paths and the shape of exponential sums.
+\textit{Compositio Mathematica} \textbf{152} (2016), 1489--1516. \arx{1410.7892}.
+\bibitem{WY} I. Wigman, N. Yesha.
+CLT for Planck scale mass distribution of toral Laplace eigenfunctions.
+\arx{1712.03318v2}, \S 2.2.
+\end{thebibliography}
+\end{document}

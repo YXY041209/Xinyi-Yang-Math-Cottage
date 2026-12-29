@@ -1,0 +1,418 @@
+% !TeX program = xelatex
+\documentclass[UTF8,11pt,a4paper,fontset=windows,scheme=plain]{ctexart}
+\usepackage[top=26mm,bottom=26mm,left=27mm,right=27mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,fancyhdr,xcolor}
+\usepackage[unicode,hidelinks,bookmarksnumbered]{hyperref}
+\definecolor{ink}{RGB}{25,53,75}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{1pt}
+\linespread{1.12}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\ctexset{section={name={},number=\arabic{section},format=\large\bfseries\color{ink},aftername=\quad,beforeskip=14pt,afterskip=8pt},
+subsection={format=\normalsize\bfseries,aftername=\quad,beforeskip=10pt,afterskip=5pt}}
+\newtheoremstyle{zh}{7pt}{6pt}{\normalfont}{0pt}{\bfseries\color{ink}}{.}{0.6em}{}
+\theoremstyle{zh}
+\newtheorem{thm}{定理}
+\newtheorem{lem}[thm]{引理}
+\newtheorem{prop}[thm]{命题}
+\newtheorem{cor}[thm]{推论}
+\renewcommand{\proofname}{证明}
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont
+\topsep=5pt\trivlist\item[\hskip\labelsep\bfseries #1.]\ignorespaces}{\popQED\endtrivlist}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\arraystretch}{1.16}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\newcommand{\code}[1]{\texttt{\small\detokenize{#1}}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\shorttitle}
+\fancyhead[R]{\small\color{ink}解析数论}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\newcommand{\papertitle}[1]{%
+\thispagestyle{plain}
+\begin{center}{\LARGE\bfseries\color{ink}#1\par}\vspace{6pt}
+{\small Xinyi Yang}\end{center}\vspace{3pt}}
+\newenvironment{zhabstract}{\begin{list}{}{\leftmargin=1.5em\rightmargin=1.5em}
+\item\small\noindent\textbf{摘\quad 要}\quad}{\end{list}\vspace{2pt}}
+\newcommand{\shorttitle}{莫比乌斯截断行列式和的受限均方}
+\hypersetup{pdftitle={莫比乌斯截断行列式和的受限均方与统一例外集},pdfauthor={Xinyi Yang}}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cR}{\mathcal R}
+\begin{document}
+\papertitle{莫比乌斯截断行列式和的受限均方与统一例外集}
+
+\begin{zhabstract}
+研究方程 $mk+r\ell=N$ 中按模数 $r$ 分行、减去积分主项的加权误差。
+设 $R(N,D)$ 为各行误差绝对值之和，其中 $m$ 的系数为截断约数和
+$\sum_{d\mid m,\,d\le D}\mu(d)$。
+对任意整数集 $S\subset[0,T^2)$ 及任意逐点选取的截断 $D(N)$，证明
+$\sum_{N\in S}R(N,D(N))^2\ll T^{3+\eta}(T+|S|)$。
+由此，在 $[T^2,4T^2)$ 内去掉至多 $O(T^{1-32\varepsilon+\eta})$ 个整数后，
+对所有正整数 $D$ 及所有绝对值不超过一的实数行权重，误差同时不超过
+$N^{3/4+\varepsilon}D^{7/8}$。
+证明的关键是先在每个剩余类中允许独立选择代表元与截断，再对不同整数落在同一剩余类中的次数作加权估计。
+\par\smallskip\noindent\textbf{关键词}\quad 行列式方程；莫比乌斯函数；Kloosterman 和；受限均方；例外集
+\par\noindent\textbf{2020 数学主题分类}\quad 11L05，11N35，11N37
+\end{zhabstract}
+
+\section{问题与结果}
+\subsection{行误差}
+固定四个实值函数 $w_0,w_1,w_2,w_3\in C^\infty_c(\R)$，支集均包含于 $[1/4,1]$。
+记 $w=(w_0,w_1,w_2,w_3)$，$\N_0=\{0,1,\ldots\}$。
+当 $N\ge1$ 为整数时，令 $U=\sqrt N$，$J_N=\{1,\ldots,\lfloor U\rfloor\}$。
+对 $D\in\N_0$ 和正整数 $m,r$ 定义
+\[
+ \alpha_D(m)=\sum_{\substack{d\mid m\\d\le D}}\mu(d),\qquad
+ W_{m,r,N}(x)=w_2(x/U)\,w_3\!\left(\frac{N-mx}{rU}\right).
+\]
+其中 $\mu$ 为莫比乌斯函数。令
+\begin{align}
+ \Delta_{m,r}(N)
+ &=\sum_{\substack{k\in J_N,\ mk\le N\\ r\mid N-mk}} W_{m,r,N}(k)
+    -\frac1r\int_{\R}W_{m,r,N}(x)\dd x, \label{eq:disc}\\
+ E_r(N,D)
+ &=\ind_{(r,N)=1}\,w_1(r/U)
+    \sum_{\substack{m\in J_N\\ (m,r)=1}}
+        \alpha_D(m)w_0(m/U)\Delta_{m,r}(N). \label{eq:row}
+\end{align}
+这里 $(a,b)$ 表示最大公因数。第一项对应于
+$\ell=(N-mk)/r$ 为整数的情形，凡权重非零必有 $\ell>0$。
+因而方程为 $mk+r\ell=N$，即矩阵
+$\left(\begin{smallmatrix}m&-r\\ \ell&k\end{smallmatrix}\right)$ 的行列式等于 $N$。
+式 \eqref{eq:disc} 的第二项恰是该同余类的零频。
+定义
+\begin{equation}\label{eq:R}
+ \cD(N,D;\beta)=\sum_{r\in J_N}\beta_r E_r(N,D),\qquad
+ R(N,D)=\sum_{r\in J_N}|E_r(N,D)|.
+\end{equation}
+对 $N=0$ 将各行与两种和都定义为零。由支集条件，$r>U$ 时行误差为零。
+权重 $\beta_r$ 取实数。取 $\beta_r=\operatorname{sgn} E_r(N,D)$ 并结合三角不等式，得到
+\begin{equation}\label{eq:dual}
+ R(N,D)=\max_{|\beta_r|\le1}|\cD(N,D;\beta)|.
+\end{equation}
+
+\subsection{两个主定理}
+下文 $T$ 总为正整数，隐常数只依赖于下标中列出的参数。两个定理均允许奇数及偶数 $N$。
+
+\begin{thm}[受限均方]\label{th:restricted}
+给定 $\eta>0$，对任意 $S\subseteq[0,T^2)\cap\Z$ 及任意函数 $D:\N_0\to\N_0$，有
+\begin{equation}\label{eq:mean}
+ \sum_{N\in S}R(N,D(N))^2\ll_{w,\eta} T^{3+\eta}(T+|S|).
+\end{equation}
+\end{thm}
+\noindent
+对给定的 $N$，$\alpha_D(m)$ 在 $m\le U$ 且 $D\ge\lfloor U\rfloor$ 时已与 $D$ 无关，
+故可在式 \eqref{eq:mean} 左边逐项取 $\max_D R(N,D)^2$。当 $|S|\ge T$ 时，
+该式给出均方根上界 $O_{w,\eta}(T^{3/2+\eta/2})$。
+例如取 $|S|$ 约为 $T$，右端约为 $T^{4+\eta}$，较直接用全区间的界 $O(T^{5+\eta})$ 节省一个 $T$ 因子。
+
+\begin{thm}[统一例外集]\label{th:exc}
+对任意 $\eps,\eta>0$，存在集合 $\cB_T\subseteq[T^2,4T^2)\cap\Z$，满足
+\begin{equation}\label{eq:bad}
+ |\cB_T|\ll_{w,\eps,\eta}T^{1-32\eps+\eta}.
+\end{equation}
+对区间内每个 $N\notin\cB_T$，所有正整数 $D$ 和所有满足 $|\beta_r|\le1$ 的实序列同时有
+\begin{equation}\label{eq:goal}
+ |\cD(N,D;\beta)|\le N^{3/4+\eps}D^{7/8}.
+\end{equation}
+\end{thm}
+\noindent
+式 \eqref{eq:goal} 的首项常数为 $1$。例外集可依赖 $w,T,\eps,\eta$，与 $D,\beta$ 无关。
+特别地，$D^{64}\le N^{17}$ 的截断全部包含在内。
+若 $\eps>1/32$，取 $0<\eta<32\eps-1$，则对充分大的 $T$，式 \eqref{eq:bad} 强制例外集为空。
+当 $\eps$ 任意小时，式 \eqref{eq:bad} 仍允许存在例外整数。
+
+\subsection{已有结果与本文贡献}
+Bettin 与 Chandee \cite[推论 1]{BC} 对固定非零行列式给出含两个一般系数和两个光滑权的计数公式。
+Ganguly 与 Guria \cite[定理 1.1]{GG} 研究四个光滑权下行列式曲面上的整数点。
+Pascadi \cite[定理 5.3]{P} 的固定行列式估计把误差表示为两个系数的二范数之积
+乘以依赖尺度与行列式的因子，其证明也以同余类上的 Poisson 求和抽出积分主项。
+这些问题与式 \eqref{eq:disc} 的来源相同。
+另一方面，关于可变分子的 Kloosterman 分式，Pouly \cite[定理 2.1]{B}
+研究对模数求均方、在分子和区间上取最大值的估计。
+
+本文以行列式 $N$ 为取样变量，允许在任意子集上限制求和，同时让截断与行权重依赖于 $N$。
+若只对各 $N$ 使用全区间估计，便无法得到式 \eqref{eq:mean} 对 $|S|$ 的依赖。
+本文先控制每个模数下各剩余类选取最不利代表元后的平方和，再用整除差值的计数连接各行。
+这种差值计数与较大筛中的同余对计数相关，可参见 \cite[\S 2]{GH}。此处遍历所有正整数模数，
+并保留对角项和非对角项的不同代价。
+本文主张的贡献是定理 \ref{th:restricted} 与定理 \ref{th:exc} 中针对式 \eqref{eq:row} 的
+估计及其一致性。Poisson 求和、有限傅里叶正交性、约数估计和 Weil--Estermann 界均为已有工具。
+
+\section{同余类求和与单行估计}
+写 $e(x)=\exp(2\pi i x)$、$e_r(x)=e(x/r)$，并用
+$\widehat f(\xi)=\int_{\R} f(x)e(-x\xi)\dd x$ 归一化傅里叶变换。
+若 $(m,r)=1$，则 $\bar m$ 表示 $m$ 模 $r$ 的逆元。模 $1$ 时仅有一个类，
+所有模 $1$ 的指数因子均取 $1$。
+记 $\tau(m)$ 为正约数个数。对每个 $\delta>0$ 有 $\tau(m)\ll_\delta m^\delta$。
+事实上，对满足 $p^\delta\ge2$ 的素数，$a+1\le 2^a\le p^{a\delta}$；
+对剩下的有限多个素数，各自取 $\sup_{a\ge0}(a+1)p^{-a\delta}<\infty$，
+然后按素因子分解相乘即可。
+
+\begin{lem}[行的频率展开]\label{lem:poisson}
+若 $N\ge1$ 且 $\rho=r/U\in[1/4,1]$，则
+\begin{equation}\label{eq:rowfreq}
+ E_r(N,D)=\ind_{(r,N)=1}\sum_{h\in\Z\setminus\{0\}}\ 
+  \sum_{\substack{1\le m\le4r\\(m,r)=1}}
+     \alpha_D(m) F_h(m/r,\rho)\,e_r(hN\bar m),
+\end{equation}
+其中
+\begin{equation}\label{eq:F}
+ F_h(x,\rho)=\frac{w_1(\rho)w_0(\rho x)}{\rho}
+       \int_{\R} w_2(y) w_3(\rho^{-1}-xy)\,e(-hy/\rho)\dd y .
+\end{equation}
+作为 $x$ 的函数，$F_h$ 支持于 $[1/4,4]$，且对任意非负整数 $A,j$ 有
+\begin{equation}\label{eq:smooth}
+ \sup_{\rho\in[1/4,1],\,x\in\R}|\partial_x^j F_h(x,\rho)|
+ \ll_{w,A,j}(1+|h|)^{-A}.
+\end{equation}
+若 $\rho\notin[1/4,1]$，则 $E_r=0$。
+\end{lem}
+\begin{proof}
+对紧支光滑函数 $f$，把 $s\mapsto\sum_{k\in\Z}f(s+kr)$ 展为周期 $r$ 的傅里叶级数。
+在一个周期上逐项积分并平移，得到第 $h$ 个系数 $r^{-1}\widehat f(h/r)$。
+分部积分两次使系数绝对可和，故级数逐点等于原函数。这给出
+\begin{equation}\label{eq:progression}
+ \sum_{k\equiv s\pmod r}f(k)=\frac1r\sum_{h\in\Z}\widehat f(h/r)e_r(hs)\qquad(s\in\Z).
+\end{equation}
+对式 \eqref{eq:disc} 取 $s=N\bar m$、$f=W_{m,r,N}$。因 $w_2$ 的支集，所有非零项均有
+$1\le k\le U$，又 $m\le U$，故 $mk\le N$。式 \eqref{eq:progression} 的零项抵消积分主项。
+令原积分变量为 $Uy$，利用 $N=U^2$ 得式 \eqref{eq:F}。
+因 $w_1(r/U)$ 及 $w_0(m/U)$，有 $m\le U\le4r$，区间扩充至 $4r$ 不改变该和。
+对 $x$ 求导后，被积函数除指数外均在固定紧集上有一致有界的各阶导数。
+对 $y$ 分部积分 $A$ 次，无边界项，给出式 \eqref{eq:smooth}，也保证了式 \eqref{eq:rowfreq} 的绝对收敛。
+\end{proof}
+
+\begin{lem}[逐截断估计]\label{lem:base}
+任给 $\delta>0$，对 $N\ge1$ 和所有 $D\in\N_0$，有
+\begin{equation}\label{eq:base}
+ R(N,D)\ll_{w,\delta}N^{3/4+\delta}D.
+\end{equation}
+\end{lem}
+\begin{proof}
+用到经典的一般模数 Weil--Estermann 界 \cite[第 11 章]{IK}。对整数 $v,b$ 与 $r\ge1$，
+\begin{equation}\label{eq:weil}
+ K(v,b;r)=\sum_{x\bmod r}^{*} e_r(vx+b\bar x),\qquad
+ |K(v,b;r)|\le \tau(r)\sqrt{r(v,b,r)}.
+\end{equation}
+星号表示只取可逆剩余类。模 $1$ 时直接成立。下设 $(N,r)=1$ 且 $\rho\in[1/4,1]$。
+在式 \eqref{eq:rowfreq} 中展开 $\alpha_D(m)$，写 $m=dq$。
+只有 $d\le D$、$(d,r)=1$ 才需考虑。对固定 $h\ne0,d$，记 $f(x)=F_h(x,\rho)$，则相应的内和为
+\begin{align}
+ \sum_{q\in\Z,\ (q,r)=1} f(dq/r)e_r(hN\bar d\bar q)
+   =\frac1d\sum_{v\in\Z}\widehat f(v/d)K(v,hN\bar d;r). \label{eq:comp}
+\end{align}
+事实上，支集允许把 $q$ 的范围扩大到所有整数。把 $q$ 按模 $r$ 分组，
+对 $x\mapsto f(dx/r)$ 使用式 \eqref{eq:progression}，其在 $v/r$ 处的傅里叶变换为
+$(r/d)\widehat f(v/d)$，即得式 \eqref{eq:comp}。
+
+由式 \eqref{eq:smooth} 及对 $x$ 至多两次分部积分，
+$|\widehat f(\xi)|\ll_w(1+|h|)^{-4}(1+|\xi|)^{-2}$。
+又 $d^{-1}\sum_v(1+|v|/d)^{-2}\le d^{-1}+2\le3$，且
+$(v,hN\bar d,r)\le(h,r)\le |h|$。式 \eqref{eq:comp} 绝对值至多为
+$O_w(\tau(r)\sqrt{r|h|}(1+|h|)^{-4})$。
+由 $|\mu(d)|\le1$，对 $h$ 和 $d$ 求和得 $|E_r(N,D)|\ll_w D\tau(r)\sqrt r$。
+最后对 $r\le U$ 求和，使用 $\tau(r)\ll_\delta r^{2\delta}$，得到
+$R(N,D)\ll_{w,\delta} D U^{3/2+2\delta}$。
+\end{proof}
+
+\section{每个剩余类中独立选择代表元}
+对 $r\ge1$ 与 $a\bmod r$ 定义
+\begin{equation}\label{eq:G}
+ G_r(a)=\sup_{\substack{N\ge0,\ N\equiv a\pmod r\\D\in\N_0}} |E_r(N,D)|.
+\end{equation}
+若行不为零，则 $r^2\le N\le16r^2$，且 $D$ 可截到 $4r$。所以该上确界可由有限个候选值取得。
+原函数 $E_r(N,D)$ 含随 $N$ 改变的权函数，通常不具周期性。$G_r$ 只依赖于 $a$。
+
+\begin{lem}\label{lem:G}
+对任意 $\lambda>0$，有
+\begin{equation}\label{eq:rowL2}
+ \sum_{a\bmod r}G_r(a)^2\ll_{w,\lambda}r^{2+\lambda}\qquad(r\ge1).
+\end{equation}
+\end{lem}
+\begin{proof}
+先分离随 $N$ 变化的光滑部分。将式 \eqref{eq:F} 在 $[-1,7]$ 上作周期 $8$ 的延拓。
+由支集及式 \eqref{eq:smooth}，延拓光滑，对 $0\le x\le4$ 有
+\begin{equation}\label{eq:fx}
+ F_h(x,\rho)=\sum_{j\in\Z}c_{h,j}(\rho)e(jx/8),\qquad
+ |c_{h,j}(\rho)|\ll_w (1+|h|)^{-4}(1+|j|)^{-2}.
+\end{equation}
+这里 $c_{h,j}(\rho)=\frac18\int_{-1}^7 F_h(x,\rho)e(-jx/8)\dd x$；
+当 $j\ne0$ 时，所需衰减来自两次分部积分。
+
+再分离截断。取 $L=8r$、$D'=\min(D,4r)$。对 $1\le d\le4r$，有限正交性给出
+\[
+ \ind_{d\le D'}=\sum_{t\bmod L}\gamma_t(D')e(td/L),\qquad
+ \gamma_t(D')=\frac1L\sum_{s=1}^{D'}e(-ts/L).
+\]
+写 $|t|_L$ 为 $t$ 到 $L\Z$ 的距离。对 $t\not\equiv0$，几何级数公式与
+$|\sin(\pi t/L)|\ge2|t|_L/L$ 给出 $|\gamma_t|\le 1/(2|t|_L)$，而 $|\gamma_0|\le1$。
+因此，$\Gamma_t=\sup_{0\le D'\le4r}|\gamma_t(D')|$ 满足
+$\sum_{t\bmod L}\Gamma_t\ll\log(2r)$。对 $1\le m\le4r$，交换约数和与有限傅里叶和得
+\begin{equation}\label{eq:cut}
+ \alpha_D(m)=\sum_{t\bmod L}\gamma_t(D')\,b_t(m),\quad
+ b_t(m)=\sum_{d\mid m}\mu(d)e(td/L).
+\end{equation}
+特别地，$|b_t(m)|\le\tau(m)$，与 $D$ 无关。
+
+令
+\[
+ B_{h,j,t}(a)=\sum_{\substack{1\le m\le4r\\(m,r)=1}}
+       b_t(m)e(jm/(8r))e_r(ha\bar m).
+\]
+对 $a$ 求平方和并用正交性，得到
+\begin{align*}
+ \sum_{a\bmod r}|B_{h,j,t}(a)|^2
+ &=r\sum_{u\bmod r}
+    \left|\sum_{\substack{m\le4r,\ (m,r)=1\\h\bar m\equiv u\pmod r}}
+       b_t(m)e(jm/(8r))\right|^2\\
+ &\le 4r(h,r)\sum_{1\le m\le4r}\tau(m)^2
+ \ll_\delta r^{2+2\delta}|h|.
+\end{align*}
+这里所有 $m$ 均为正整数。乘以 $h$ 的映射在 $\Z/r\Z$ 上每个非空原像的大小为 $(h,r)$，
+取逆在单位群上是双射，每个剩余类在 $[1,4r]$ 中恰有四个代表。
+故内和至多有 $4(h,r)$ 项，可以使用 Cauchy--Schwarz 不等式。
+
+将式 \eqref{eq:fx} 与 \eqref{eq:cut} 代入式 \eqref{eq:rowfreq}，先取绝对值再对 $N,D$ 取上确界，得到
+\[
+ G_r(a)\ll_w\sum_{h\ne0}\sum_{j\in\Z}\sum_{t\bmod L}
+     \frac{\Gamma_t\,|B_{h,j,t}(a)|}{(1+|h|)^4(1+|j|)^2}.
+\]
+右端已经与代表元的选择无关。由 $\ell^2(\Z/r\Z)$ 中的三角不等式，
+$\norm{G_r}_2\ll_{w,\delta} r^{1+\delta}\log(2r)$，
+因为 $\sum_{h\ne0}|h|^{1/2}(1+|h|)^{-4}$ 及 $\sum_j(1+|j|)^{-2}$ 均收敛。
+取 $\delta=\lambda/4$，用 $\log(2r)\ll_\lambda r^{\lambda/4}$ 并平方即得断言。
+\end{proof}
+
+\section{同余对的计数与受限均方}
+\begin{lem}\label{lem:charge}
+设 $S\subseteq[0,T^2)\cap\Z$，$b_N\ge0$，定义
+$C_{r,a}=\sum_{N\in S,\,N\equiv a\bmod r}b_N$。
+对任意 $\lambda>0$，有
+\begin{equation}\label{eq:charge}
+ \sum_{r\le T}\sum_{a\bmod r} C_{r,a}^2
+ \ \le\ (T+C_\lambda T^\lambda |S|)\sum_{N\in S}b_N^2,
+\end{equation}
+其中 $r$ 遍历正整数。
+\end{lem}
+\begin{proof}
+展开左边，$b_Nb_M$ 的系数为 $\#\{1\le r\le T:r\mid N-M\}$。
+当 $N=M$ 时它恰为 $T$。若 $N\ne M$，它不超过
+$\tau(|N-M|)\le C_\lambda |N-M|^{\lambda/2}\le C_\lambda T^\lambda$。
+利用 $b_N\ge0$ 及 $(\sum_{N\in S}b_N)^2\le |S|\sum_{N\in S}b_N^2$ 即得结论。
+\end{proof}
+
+\begin{proof}[定理 \ref{th:restricted} 的证明]
+取 $b_N=R(N,D(N))$、$Q=\sum_{N\in S}b_N^2$。由 $N<T^2$ 及式 \eqref{eq:G}，
+$b_N\le\sum_{r\le T}G_r(N\bmod r)$。把 $N$ 按剩余类分组后用 Cauchy--Schwarz 不等式，得
+\[
+ Q^2\le\left(\sum_{r\le T}\sum_{a\bmod r} G_r(a)C_{r,a}\right)^2
+ \le\left(\sum_{r\le T}\sum_{a\bmod r} G_r(a)^2\right)
+      \left(\sum_{r\le T}\sum_{a\bmod r} C_{r,a}^2\right).
+\]
+引理 \ref{lem:G} 使第一因子为 $O_{w,\lambda}(T^{3+\lambda})$。
+引理 \ref{lem:charge} 使第二因子至多为 $(T+C_\lambda T^\lambda|S|)Q$。
+若 $Q=0$，结论成立。否则约去 $Q$，再取 $\lambda=\eta/2$，利用 $T^\lambda\ge1$
+即得式 \eqref{eq:mean}。
+\end{proof}
+
+\section{统一例外集的构造}
+\begin{proof}[定理 \ref{th:exc} 的证明]
+置 $\cI_T=[T^2,4T^2)\cap\Z$。取
+\[
+ \cB_T=\left\{N\in\cI_T:\ \text{存在 }1\le D\le2T,\quad
+                   R(N,D)>N^{3/4+\eps}D^{7/8}\right\},\qquad J=|\cB_T|.
+\]
+对每个 $N\in\cB_T$ 选一个使严格不等式成立的 $D(N)$，在其余整数处任取值 $1$。
+由于定理 \ref{th:restricted} 允许逐点选择，只须对这个函数应用一次均方估计。
+
+取 $\delta=\min(\eps/2,\eta/29)>0$。取 $A>0$ 使式 \eqref{eq:base} 的右端可写为
+$A N^{3/4+\delta}D$。对 $N\in\cB_T$，简记 $D=D(N)$，于是
+\[
+ N^{3/4+\eps}D^{7/8}<R(N,D)\le A N^{3/4+\delta}D,\qquad
+ D^{1/8}>A^{-1}N^{\eps-\delta}.
+\]
+这一步排除了过小的截断。将后一个不等式升至 $14$ 次方，用于第一个不等式的平方，得到
+\begin{align}
+ R(N,D)^2
+ &>N^{3/2+2\eps}D^{7/4}
+ > A^{-14} N^{3/2+16\eps-14\delta}
+ \ge A^{-14}T^{3+32\eps-28\delta}. \label{eq:cost}
+\end{align}
+最后一步用到了 $N\ge T^2$ 及 $\delta\le\eps/2$。
+另一方面，在定理 \ref{th:restricted} 中取尺度 $2T$、集合 $\cB_T$ 和损失参数 $\delta$，得
+\[
+ \sum_{N\in\cB_T}R(N,D(N))^2\ll_{w,\delta} (2T)^{3+\delta}(2T+J).
+\]
+结合式 \eqref{eq:cost} 并约去 $T^{3+\delta}$，存在 $C>0$ 使
+$JT^z\le C(2T+J)$，其中 $z=32\eps-29\delta>0$。
+若 $T^z\ge2C$，则 $J\le4CT^{1-z}$。
+其余 $T$ 只有有限多个，由 $J\le3T^2$ 调大常数也可得到该估计。
+最后 $29\delta\le\eta$，于是式 \eqref{eq:bad} 成立。
+
+若 $N\in\cI_T\setminus\cB_T$，对 $1\le D\le2T$ 用式 \eqref{eq:dual} 即得式 \eqref{eq:goal}。
+对 $D>2T$，每个参与的约数满足 $d\le m\le\sqrt N<2T$，所以
+$\cD(N,D;\beta)=\cD(N,2T;\beta)$，而右端随 $D$ 增大。故同一集合对所有正整数截断有效。
+\end{proof}
+
+\noindent\textbf{估计的适用范围.}\quad
+上述论证对莫比乌斯系数只用到 $|\mu(d)|\le1$，并未利用它的符号抵消。
+故对预先固定且满足 $|a_d|\le1$ 的实系数列，以 $a_d$ 代替 $\mu(d)$ 时，正文的相同估计仍成立；
+所得例外集可以依赖这列系数。这里没有对所有系数列同时取同一个例外集。
+若要求对任意小的 $\eps>0$、每个充分大的 $N$ 都有式 \eqref{eq:goal}，
+还需排除式 \eqref{eq:bad} 所允许的例外。
+
+\section*{形式化证明}
+两个主定理均在 Lean 4.36.0 与相应版本的 Mathlib 上形式化。
+以下声明属于命名空间 \code{MobiusDeterminant}。
+\begin{itemize}\raggedright
+\setlength{\itemsep}{2pt}
+\item \code{FrozenValue.lean} 定义原和与各行。\code{frozenValue_bound_iff_rows}
+给出式 \eqref{eq:dual} 的等价界形式。\code{fourth_row_total} 给出引理 \ref{lem:base}。
+\item \code{maximal_residue_sample} 允许每个剩余类各选一个代表元与截断。
+\code{maximal_row_envelope} 给出有限范围内行平方的周期上界。
+代码用分部求和与有限傅里叶展开控制变动权重，正文采用式 \eqref{eq:fx} 分离光滑部分。
+\item \code{weighted_charge_bound} 与 \code{residue_dual_bound} 对应同余对计数与对偶估计。
+定理 \ref{th:restricted} 的声明为 \code{restricted_determinant_mean}。
+\item \code{restricted_exceptional} 给出 $D^{64}\le N^{17}$ 时的结论。
+\code{AllCutoffsExceptional.lean} 中的 \code{value_cap} 证明截断稳定性，
+\code{all_cutoffs_exceptional} 给出定理 \ref{th:exc} 的全部量词。
+\end{itemize}
+一般模数的式 \eqref{eq:weil} 在所附的 \code{KloostermanGeneralWeilBound.lean} 中有证明。
+形式化的两个主定理均以莫比乌斯系数陈述。上文对一般固定系数列的观察仅为纸面推论。
+
+\begin{thebibliography}{9}
+\bibitem{BC} S. Bettin, V. Chandee.
+Trilinear forms with Kloosterman fractions. \arx{1502.00769v1}, Corollary 1.
+\bibitem{GG} S. Ganguly, R. Guria.
+Distribution of integer points on determinant surfaces and a mod-$p$ analogue.
+\arx{2508.14793v3}, Theorem 1.1.
+\bibitem{GH} B. J. Green, A. J. Harper.
+Inverse questions for the large sieve. \arx{1311.6176}, \S 2.
+\bibitem{IK} H. Iwaniec, E. Kowalski.
+\textit{Analytic Number Theory}. American Mathematical Society Colloquium Publications,
+vol. 53, American Mathematical Society, Providence, 2004.
+\bibitem{P} A. Pascadi.
+Sums of Kloosterman fractions and applications.
+\arx{2611.34917v1}, Theorem 5.3.
+\bibitem{B} B. Pouly.
+Kloosterman fractions with a free numerator and convolutions in arbitrary residue classes.
+\href{https://hexagonmath.org/pdf/2612.06619v1}{\texttt{2612.06619v1}}, Theorem 2.1.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,120 @@
+version: "v0.4"
+project:
+  name: "莫比乌斯截断行列式和的受限均方与统一例外集"
+  description: >-
+    对 mk+rℓ=N 的光滑加权计数，按 r 分行并减去同余类积分主项。令 R 为各行误差绝对值之和，
+    m 的系数为莫比乌斯函数在不超过 D 的正约数上的和。固定四个支集在 [1/4,1] 的实值光滑权。
+    对任意整数集 S 包含于 [0,T²) 及逐点选取的截断，R 的平方和为 O(T^(3+η)(T+|S|))。
+    在 [T²,4T²) 中去掉 O(T^(1−32ε+η)) 个例外整数后，所有正整数截断及绝对值不超过一的
+    实数行权重同时满足误差上界 N^(3/4+ε)D^(7/8)，其中 ε 与 η 任意为正。
+  authors: ["Xinyi Yang"]
+  responsible_maintainers: ["Xinyi Yang"]
+  license: Apache-2.0
+
+sources:
+  - title: "莫比乌斯截断行列式和的受限均方与统一例外集"
+    type: original-proof
+    relationship: other
+    location: "本项目 paper/article.pdf 定理 1 与定理 2"
+    note: "本项目形成的受限均方与统一例外集证明。基础工具另列，手稿随证明公开，未作全球优先权认定。"
+  - title: "Trilinear forms with Kloosterman fractions"
+    authors: ["Sandro Bettin", "Vorrapan Chandee"]
+    type: paper
+    id: "https://arxiv.org/abs/1502.00769v1"
+    location: "推论 1"
+    relationship: background
+    note: "固定行列式的带权计数。"
+  - title: "Distribution of integer points on determinant surfaces and a mod-p analogue"
+    authors: ["Satadal Ganguly", "Rachita Guria"]
+    type: paper
+    id: "https://arxiv.org/abs/2508.14793v3"
+    location: "定理 1.1"
+    relationship: background
+    note: "光滑权下的整数点计数。"
+  - title: "Sums of Kloosterman fractions and applications"
+    authors: ["Alexandru Pascadi"]
+    type: paper
+    id: "https://arxiv.org/abs/2611.34917v1"
+    location: "定理 5.3"
+    relationship: background
+    note: "比较固定行列式估计及用 Poisson 求和提取主项的步骤。"
+  - title: "Kloosterman fractions with a free numerator and convolutions in arbitrary residue classes"
+    authors: ["Brice Pouly"]
+    type: paper
+    id: "https://hexagonmath.org/pdf/2612.06619v1"
+    location: "定理 2.1"
+    relationship: background
+    note: "可变分子与模数平均的相关工作。"
+  - title: "Inverse questions for the large sieve"
+    authors: ["Ben J. Green", "Adam J. Harper"]
+    type: paper
+    id: "https://arxiv.org/abs/1311.6176"
+    location: "第 2 节"
+    relationship: background
+    note: "整除差值的同余对计数。"
+  - title: "Analytic Number Theory"
+    authors: ["Henryk Iwaniec", "Emmanuel Kowalski"]
+    type: book
+    location: "美国数学学会 Colloquium Publications 第 53 卷，第 11 章，2004 年"
+    relationship: background
+    note: "一般模数 Weil–Estermann 界。所附源码包含相应形式化证明。"
+
+related_formalizations:
+  - id: "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/e43ed2f7f0b886230933533b27938eec0c908bee/lean/Conjectures/SieveParity/KloostermanGeneralWeilBound.lean"
+    relationship: adapts
+    note: "保留原作者来源说明，将一般模数 Weil 界证明迁移到 Lean 模块系统。原头注明确列出 subfish-zhou/goldbach-lean。"
+  - id: "https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/e43ed2f7f0b886230933533b27938eec0c908bee/lean/Conjectures/Goldbach/DeshouillersIwaniec1982IncompleteKloostermanCompletion.lean"
+    relationship: adapts
+    note: "保留补全和约数估计的原头注，迁移到 Lean 模块系统并调整本地导入路径。"
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11L05", "11N35", "11N37"]
+
+status:
+  scope: "两条比对定理。题面模块中的定理占位与独立证明隔离，下列计数适用于解答及其证明依赖。"
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: DeterminantBounds.restricted_mean
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: DeterminantBounds.uniform_exceptions
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["OpenAI Codex（前期推导与证明的具体版本未逐轮留存）"]
+      tool_setup: "根据研究材料开展数学推导、中文写作、Lean 证明编写和本地编译调试。"
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: "在本机使用 Lean 4.36.0、Mathlib、Lake 和 Python 迁移模块、整理独立题面、核对解答与复核声明依赖。"
+  notes: >-
+    Xinyi Yang 提供研究材料，确定任务、核验要求、署名和公开范围。
+    人工智能实质性参与推导、撰稿、形式化与本地检查。未将模型列作人类作者或维护者。
+
+fidelity:
+  divergences: >-
+    固定四个光滑权及莫比乌斯系数，保留两个互素条件。允许例外整数，未就任意小损失得到无例外结论。一般有界系数列仅为纸面推论。光滑权的分离在正文和代码中采用不同的等价估计路径。
+
+review:
+  status: self-assessed
+  reviewers: []
+  notes: >-
+    本地检查独立题面、证明、相关定义和公理依赖。检查由参与整理的同一助手执行，
+    未经独立同行审稿，未据此主张 Palomar 受保护的 Comparator 或独立内核已经通过。
+
+alignment:
+  namespace: DeterminantBounds
+  statement_file: Challenge.lean
+  proof_file: Solution.lean
+  statement_map: "项目 README.md 按声明名给出对应定理、假设、适用范围及证明入口。"
+  limits: "登记目标限于 comparator.json 列明的两项定理，不包括文献优先权判断。"

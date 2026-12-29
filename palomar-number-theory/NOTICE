@@ -1,0 +1,22 @@
+Kloosterman 和与带权行列式方程的 Lean 形式化
+Xinyi Yang
+
+本仓库包含来自 Goldbach Proofs 项目的两份 Lean 基础证明。
+项目及贡献者为 CGandGameEngineLearner/goldbach-proofs 及相应代码贡献者。
+原仓库固定提交为 e43ed2f7f0b886230933533b27938eec0c908bee。
+原许可为 Apache-2.0，文本见本仓库根目录 LICENSE。
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/e43ed2f7f0b886230933533b27938eec0c908bee/LICENSE
+
+一、一般模数的 Kloosterman 和界
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/e43ed2f7f0b886230933533b27938eec0c908bee/lean/Conjectures/SieveParity/KloostermanGeneralWeilBound.lean
+原头注明确列出 Migrated/subfish-zhou/goldbach-lean 及 Apache-2.0。
+本项目保留头注，增加 Lean 模块声明和公开可见性标记。
+
+二、傅里叶补全与约数估计
+https://github.com/CGandGameEngineLearner/goldbach-proofs/blob/e43ed2f7f0b886230933533b27938eec0c908bee/lean/Conjectures/Goldbach/DeshouillersIwaniec1982IncompleteKloostermanCompletion.lean
+原头注列出 SwitchThroughSquareRoot/{Common,IncompleteKloosterman} 及
+Kloosterman1926QuaternaryDiagonalQuadraticForms/FareyDissection 等来源。
+本项目保留头注，增加 Lean 模块声明和公开可见性标记，调整导入路径。
+
+两份文件位于 determinant/Determinant/Conjectures/ 下。
+正文所引其他论文和未随仓库分发的外部依赖仍适用各自的许可。

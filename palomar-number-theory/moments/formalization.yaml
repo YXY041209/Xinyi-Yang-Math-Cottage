@@ -1,0 +1,93 @@
+version: "v0.4"
+project:
+  name: "短区间 Kloosterman 和三个显式联合矩上界的反例"
+  description: >-
+    设 p 为素数，H 为满足 128 ≤ H ≤ √p 的偶数。取以 p/2 为中心的 H 个连续整数，
+    对线性参数遍历模 p 全体剩余类、逆元参数遍历非零剩余类的不完全 Kloosterman 和取绝对矩。
+    同一个区间上的四阶、六阶、八阶矩分别严格大于 2H²、13.3H³、48.492H⁴。
+    由此逐项比较 Ebadi 预印本 v2 的三个数值阈值，八阶限于阈值 48H⁴ 的绝对上界读法。
+  authors: ["Xinyi Yang"]
+  responsible_maintainers: ["Xinyi Yang"]
+  license: Apache-2.0
+
+sources:
+  - title: "短区间 Kloosterman 和三个显式联合矩上界的反例"
+    type: original-proof
+    relationship: other
+    location: "本项目 paper/article.pdf 定理 1 及第 1 节数值比较"
+    note: "本项目形成的同一区间严格下界及阈值比较。手稿随证明公开，未作全球优先权认定。"
+  - title: "Hooley's hypothesis R* Beyond the Pólya–Vinogradov Barrier: Dipole energy, SL4-monodromy, direct moment estimates, and conditional square-root cancellation"
+    authors: ["Hamed Ebadi"]
+    type: paper
+    id: "https://arxiv.org/abs/2612.16798v2"
+    location: "第 49–52 页，定理 11.2 及定理 11.3(i) 的证明"
+    relationship: other
+    note: "本项目比较其中的数值界。比较对象为预印本第二版，引文并不提供本文的反例证明。"
+  - title: "Kloosterman paths and the shape of exponential sums"
+    authors: ["Emmanuel Kowalski", "William F. Sawin"]
+    type: paper
+    id: "https://arxiv.org/abs/1410.7892"
+    location: "定理 1.5 的证明"
+    relationship: background
+    note: "四阶计数中将和为零的情形分开处理的先例。"
+  - title: "CLT for Planck scale mass distribution of toral Laplace eigenfunctions"
+    authors: ["Igor Wigman", "Nadav Yesha"]
+    type: paper
+    id: "https://arxiv.org/abs/1712.03318v2"
+    location: "第 2.2 节"
+    relationship: background
+    note: "相反频率配对的组合计数背景。"
+
+related_formalizations: []
+classification:
+  arxiv: [math.NT]
+  msc2020: ["11L05", "11L07"]
+
+status:
+  scope: "两条比对定理。题面模块中的定理占位与独立证明隔离，下列计数适用于解答及其证明依赖。"
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: MomentBounds.lower_bounds
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+    - declaration: MomentBounds.counterexamples
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["OpenAI Codex（前期推导与证明的具体版本未逐轮留存）"]
+      tool_setup: "根据研究材料开展数学推导、中文写作、Lean 证明编写和本地编译调试。"
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: "在本机使用 Lean 4.36.0、Mathlib、Lake 和 Python 迁移模块、整理独立题面、核对解答与复核声明依赖。"
+  notes: >-
+    Xinyi Yang 提供研究材料，确定任务、核验要求、署名和公开范围。
+    人工智能实质性参与推导、撰稿、形式化与本地检查。未将模型列作人类作者或维护者。
+
+fidelity:
+  divergences: >-
+    仅比较偶数长度 H≥128、素数 p≥H² 上的特定平均。八阶仅针对 48H⁴ 的绝对阈值。没有排除带任意小幂损失的估计。论文中的四阶闭式与文献文字分析不在比对范围。
+
+review:
+  status: self-assessed
+  reviewers: []
+  notes: >-
+    本地检查独立题面、证明、相关定义和公理依赖。检查由参与整理的同一助手执行，
+    未经独立同行审稿，未据此主张 Palomar 受保护的 Comparator 或独立内核已经通过。
+
+alignment:
+  namespace: MomentBounds
+  statement_file: Challenge.lean
+  proof_file: Solution.lean
+  statement_map: "项目 README.md 按声明名给出对应定理、假设、适用范围及证明入口。"
+  limits: "登记目标限于 comparator.json 列明的两项定理，不包括文献优先权判断。"
