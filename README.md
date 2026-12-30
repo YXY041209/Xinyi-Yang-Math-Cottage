@@ -1,6 +1,5 @@
 # Xinyi Yang的数学小屋
 
-
 ## 研究目录
 
 ### [Collatz 有限轨道](./CollatzThreeResults/)
