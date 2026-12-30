@@ -1,0 +1,10 @@
+四项输入 前缀字节数 3684485981 SHA-256 7d952f6887fe5f89d2db9e73d228663a6c7d48267e4449ba8ff50c339d23bdc3
+接入总蕴含式 前缀字节数 3777658243 SHA-256 8b52aef45e1a6da8f18e66fe91c86e1803814f8baba13ccf76b4d209146639d4
+最终证明 前缀字节数 4298065946 SHA-256 2f4f6ce5281f2fb908d8ae7362bd2d7c564e5d1e7b4d9845e88bb77a26602399
+解析输入 SHA-256 d9dd417ec29612bfb432c6fea8e3091c76f14127741499b8b854daba33d59ec1 本地导出 SHA-256 db35a98f80ed918b641940c58f79648aafb1cb37342b8fc5a41396d415c89793
+核对关键定义和引理 10 17 允许公理 ['Classical.choice', 'Quot.sound', 'propext']
+FourTermEquationProofA.theoremProved 类型 FourTermEquation.Bound
+ZeroFreeHalfPlane.valDual 类型 RiemannHypothesis
+ESS.Multi.verified 类型 ESS.Multi.Result
+ESS.Multi.verified = ESS.Multi.combine FourTermEquationProofA.theoremProved ZeroFreeHalfPlane.valDual
+最终声明没有未消去的命题参数，结构核对通过。

@@ -29,9 +29,17 @@
 | [短区间 Kloosterman 和的四、六、八阶联合矩上界反例](./KloostermanMomentsAndDeterminantSums/moments/) | [PDF](./KloostermanMomentsAndDeterminantSums/moments/paper/article.pdf) | [LaTeX](./KloostermanMomentsAndDeterminantSums/moments/paper/article.tex) |
 | [莫比乌斯截断行列式和的受限均方与统一例外集](./KloostermanMomentsAndDeterminantSums/determinant/) | [PDF](./KloostermanMomentsAndDeterminantSums/determinant/paper/article.pdf) | [LaTeX](./KloostermanMomentsAndDeterminantSums/determinant/paper/article.tex) |
 
+### [平移子集和的素因子与重数界](./ShiftedSubsetSums/)
+
+给定一列正整数，每个值最多出现 $d$ 次。将所有非空子集和加上同一个非负整数后，至少能看到多少个不同素因子？最大的素因子至少有多大？这项工作给出两个一致下界，并用一个零平移构造说明两个主项都渐近最优。
+
+[中文论文](./ShiftedSubsetSums/paper/article.pdf) · [Lean 4.34.1 源码](./ShiftedSubsetSums/One.lean) · [完整证明证书与复查步骤](./ShiftedSubsetSums/README.md)
+
 ## 对照 Lean 证明
 
-五个项目都使用 Lean 4.36.0。先读 `Challenge.lean` 中的定义和定理陈述，再对照 `Solution.lean` 中的证明入口。各项目单独构建，依赖版本和复核步骤见相应目录中的 README。
+[平移子集和](./ShiftedSubsetSums/)采用 **Lean 4.34.1**。请使用[回放程序](./ShiftedSubsetSums/Replay34.lean)核验完整证书。[核验输出](./ShiftedSubsetSums/verification/solution.lean34.txt)列出了最终定理与全部可达公理。
+
+下表五个项目使用 Lean 4.36.0。先读 `Challenge.lean` 中的定义和定理陈述，再对照 `Solution.lean` 中的证明入口。各项目单独构建，依赖版本和复核步骤见相应目录中的 README。
 
 | 项目 | 题面 | 证明 | 来源与复核记录 |
 | --- | --- | --- | --- |
@@ -43,6 +51,6 @@
 
 ## 来源与许可
 
-本合集按原仓库的主分支版本收录。各目录保留原有的许可证、第三方署名和研究范围说明。引用时可通过下列固定版本查阅原始提交及其历史。
+[平移子集和的来源与许可](./ShiftedSubsetSums/NOTICE.md)随项目列出。其余项目按原仓库的主分支版本收录。各目录保留原有的许可证、第三方署名和研究范围说明。引用时可通过下列固定版本查阅原始提交及其历史。
 
 [CollatzThreeResults @ b7441e1](https://github.com/YXY041209/CollatzThreeResults/tree/b7441e13134275740bd4fcc2ac391363983f2410) · [Erdos332 @ 3f1687d](https://github.com/YXY041209/Erdos332/tree/3f1687db192fb096aa0cf28104fac20d97239d55) · [M147 @ 714d590](https://github.com/YXY041209/M147/tree/714d59023f0875b09ba1a656226f1c2a9b5de269) · [KloostermanMomentsAndDeterminantSums @ c6e204c](https://github.com/YXY041209/palomar-number-theory/tree/c6e204c0d149f2df6e63099a8c09bb1211a144a6)

@@ -1,0 +1,16 @@
+归档 SHA-256 d4f2a585e2ab223880c056b5950240374c56bb92ee83dfd1d5feb37499772c18
+文件 BalandraudAddition.lean 42a021b9fca3736ec520b24d616da87f6ea248841afa24fdf3c172b17c7d7cdf
+文件 BalandraudAddition/Proof.lean c80d3992f77a8a7aaeb5b4a50d557e50171ae2367d0c0e82a3e0eb917137c00c
+  namespace Balandraud.Addition
+  namespace Balandraud.Addition
+  namespace Balandraud.Addition
+  namespace Balandraud.Addition
+  namespace Balandraud.Addition
+  namespace Balandraud.Addition
+  namespace Balandraud.Addition
+文件 BalandraudAddition/Statement.lean 93c6451e398a9fe4a27979c9383236dbbd8f2e79372fe1d129ba6cecdf76241d
+  namespace Balandraud.Addition
+文件 Solution.lean 344d2c8df69c3f4c1e264178596d5a71ba49eacc23b2aeab3ee51c9394e1d25e
+  namespace Balandraud.Addition
+树哈希 bef9a5383a846fe8f4e96c27e36b5498ee724665
+与固定提交一致，保留证明、陈述、说明及许可证等，不运行仓库脚本

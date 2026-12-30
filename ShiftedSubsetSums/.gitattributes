@@ -1,0 +1,8 @@
+*.lean -text
+*.pdf binary
+*.log -text
+*.txt -text
+*.tsv -text
+*.md text eol=lf
+*.tex text eol=lf
+lean-toolchain text eol=lf

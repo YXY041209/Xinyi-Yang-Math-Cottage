@@ -1,0 +1,12 @@
+/solution.ndjson
+/solution.ndjson.zst
+/Replay34.c
+/Replay34.exe
+/Replay34
+*.olean
+*.ilean
+*.o
+/paper/*.log
+/paper/*.aux
+/paper/*.out
+/paper/*.synctex.gz

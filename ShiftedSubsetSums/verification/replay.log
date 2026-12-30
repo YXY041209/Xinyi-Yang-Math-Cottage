@@ -1,0 +1,17 @@
+源码 Replay34.lean SHA-256 7f91f9c8a75c1d36a2091a4db9b408748451880eb4cb647555ab4726508244d0
+源码 One.lean SHA-256 7f8748ea7a7cf7c6283ef3a8140de56c0109a55e37544845bf9eddc63d77a6ff
+输入文件 solution.ndjson SHA-256 2f4f6ce5281f2fb908d8ae7362bd2d7c564e5d1e7b4d9845e88bb77a26602399
+程序 Replay34.exe SHA-256 1acef965e46cdc4ee35b17e1eb96b8cef45db9ff93d57042c48255cf55140be0
+Lean 4.34.1 5045d0056413266e57c625dcd7c365b10e377c52
+Init axiom signatures collected. Reading NDJSON.
+Declarations: 193738
+Init axiom type matched: propext
+Init axiom type matched: Classical.choice
+Init axiom type matched: Quot.sound
+Starting Lean.Kernel.Environment.replay in an empty environment, trustLevel = 0
+Lean 4.34.1 default kernel accepts the solution
+ESS.Multi.verified : ESS.Multi.Result
+ESS.Multi.combine FourTermEquationProofA.theoremProved ZeroFreeHalfPlane.valDual
+Reachable declarations: 192184
+ESS.Multi.verified depends on axioms: [propext, Classical.choice, Quot.sound]
+退出码 0 用时秒 2597.8

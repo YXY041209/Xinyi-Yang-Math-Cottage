@@ -1,0 +1,12 @@
+Lean 4.34.1 5045d0056413266e57c625dcd7c365b10e377c52
+Init axiom signatures collected. Reading NDJSON.
+Declarations: 193738
+Init axiom type matched: propext
+Init axiom type matched: Classical.choice
+Init axiom type matched: Quot.sound
+Starting Lean.Kernel.Environment.replay in an empty environment, trustLevel = 0
+Lean 4.34.1 default kernel accepts the solution
+ESS.Multi.verified : ESS.Multi.Result
+ESS.Multi.combine FourTermEquationProofA.theoremProved ZeroFreeHalfPlane.valDual
+Reachable declarations: 192184
+ESS.Multi.verified depends on axioms: [propext, Classical.choice, Quot.sound]

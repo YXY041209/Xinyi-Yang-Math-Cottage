@@ -1,0 +1,287 @@
+\documentclass[UTF8,12pt,a4paper,fontset=windows,scheme=plain]{ctexart}
+\usepackage[margin=24mm,top=25mm,bottom=24mm,headheight=16pt,headsep=8mm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{142E3D}
+\definecolor{sea}{HTML}{006F70}
+\definecolor{mist}{HTML}{ECF5F4}
+\definecolor{muted}{HTML}{45616A}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,pdftitle={平移子集和的素因子与重数界},pdfauthor={Xinyi Yang}}
+\newcommand{\zhb}{\sffamily\bfseries}
+\newcommand{\lbl}[1]{\par\smallskip\noindent{\zhb\color{sea}#1}\quad}
+\newcommand{\sect}[1]{\par\noindent{\Large\zhb\color{ink}#1}\par\medskip}
+\newcommand{\page}[1]{\clearpage\sect{#1}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\smline}{\par\vspace{2mm}{\color{sea}\hrule height .65pt}\vspace{3mm}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}组合数论\quad / \quad 子集和}
+\fancyhead[R]{\small\sffamily\color{muted}平移与重数\quad / \quad 一致下界}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Xinyi Yang\quad · \quad 研究预印本\quad · \quad 未经同行评审}
+\fancyfoot[R]{\sffamily\color{sea}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{4pt}
+\linespread{1.31}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[1]
+\begin{document}
+\color{ink}
+\noindent{\LARGE\zhb 平移子集和的素因子与重数界}\par
+\smallskip
+\noindent{\color{sea}\large 允许任意非负平移的两个渐近最优主项}\hfill{\sffamily Xinyi Yang}\par
+\smline
+设 $A$ 是有 $n\ge2$ 个元素的下标集，$a_i$ 为正整数。每个值至多出现 $d$ 次，$1\le d\le n$。对任意非负整数 $t$，令
+\[
+ S_t=\left\{t+\sum_{i\in I}a_i:\ \varnothing\ne I\subseteq A\right\},\qquad
+ \cP_t=\{p\text{ 为素数}:\ \exists s\in S_t,\ p\mid s\}.
+\]
+记 $r_t=|\cP_t|$，$P_t=\max\cP_t$。全选的和至少为 $2$，所以 $P_t$ 存在。设 $\pi(x)$ 为不超过 $x$ 的素数个数，$\log$ 为自然对数。用
+\[
+ T=T_d=\sum_{s=1}^n\left\lceil\frac{s}{d}\right\rceil,\qquad W=T^{3/4}\sqrt{\log T}
+\]
+表示主项尺度和窗口长度。
+
+\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
+{\zhb\color{sea}定理}\quad 存在绝对常数 $C>0$，对所有上述 $n,d,t,A$ 和 $(a_i)_{i\in A}$ 同时成立
+\[
+ \boxed{\quad r_t\ \ge\ \pi(T)-C\frac{W}{\log T},\qquad P_t\ \ge\ T-CW .\quad}
+\]
+两个主项对每个允许的重数上界均最优。数值大小和平移量无需预先设上界。
+}}\endgroup\par
+
+\lbl{达到主项的例子}令 $t=0$，$a_i=\lceil i/d\rceil$，$1\le i\le n$。第一项为 $1$，以后每一项至多等于前面所有项之和加 $1$。若此前含空集的和值覆盖 $[0,s]\cap\Z$，加入新项 $v$ 后又覆盖 $[v,s+v]\cap\Z$，两个区间相接或相交。归纳得 $S_0=[1,T]\cap\Z$，从而 $\cP_0$ 恰为不超过 $T$ 的全部素数。于是 $r_0=\pi(T)$ 且 $P_0\le T$。结合定理和素数定理，两种最小值与各自主项之比都趋于 $1$。这里不主张误差阶最优。
+
+\lbl{证明思路}在素因子较少时，先从四项方程的高度界推出约化后各项至多为 $n$ 的固定次幂。再按模素数的平方剩余类分层，每类保留至多 $d$ 项。丢失的项可以用不同原值间的碰撞计数，最终控制所有遗漏素数到 $T$ 的对数加权距离。第 8 节把这个总量同时换算成两个下界。
+
+\page{1\quad 归一化与四项高度不等式}
+
+若 $r_t>\pi(T)$，则 $P_t>T$，已得结论。下设 $r_t\le\pi(T)$。以
+$G=\gcd(t,(a_i)_{i\in A})$ 同除平移量与全部项，沿用原记号。重数保持，每个旧和等于相应新和的 $G$ 倍，因此只须证明约化情形。此时
+\begin{equation}
+ p\mid t\quad\Longrightarrow\quad \text{某个 }a_i\text{ 不被 }p\text{ 整除}
+ \quad(p\text{ 为素数}).
+ \tag{1}
+\end{equation}
+
+\lbl{四项高度界}对正整数 $u,a,b$，置 $g=\gcd(u,a,b)$，
+\[
+ (z_1,z_2,z_3,z_4)=g^{-1}(u,u+a,u+b,u+a+b),\quad
+ R=\rad(z_1z_2z_3z_4).
+\]
+这里 $\rad$ 将每个不同素因子只乘一次。由四项方程定理 [1]，存在绝对常数 $B\ge1$ 使
+\begin{equation}
+ H(a,b,u):=\log\frac{u+a+b}{g}\le B(1+\log R).
+ \tag{2}
+\end{equation}
+
+为说明所用算术输入，取符号 $(1,-1,-1,1)$，逐项写成 $\sigma_i z_i=c_i x_i^7$，其中 $x_i>0$，$c_i$ 为带符号的非零整数，每个素因子指数在 $0$ 与 $6$ 之间。这样 $\sum_i c_ix_i^7=0$，任意两项的和都非零。异号相加的绝对值是 $a/g$ 或 $b/g$，故 $a=b$ 也允许。
+
+在 [1] 的第 21 项中取数域 $\Q$ 与指数 $7$，射影对数高度满足
+\[
+ 7h([x_i])\le h([c_i^{-1}])+C_1
+    \sum_{p:\,\exists i,\ p\mid c_i}\log p+C_2 .
+\]
+$C_1,C_2$ 是绝对常数。四个 $z_i$ 的最大公因子为 $1$，故 $x_i$ 也整体互素。令 $M=R^6$，则 $c_i\mid M$，所以 $h([c_i^{-1}])=h([M/c_i])\le\log M$。素数和至多为 $\log R$，而
+\[
+ \log z_4\le 6\log R+7\log\max_i x_i.
+\]
+合并即得 (2)。形式化中对素数和使用较宽的 $6\log R$，只改变 $B$。
+
+\lbl{目标}记 $N=\max(\{t\}\cup\{a_i:i\in A\})$。接下来的四节在 $n$ 充分大且 $r_t\le\pi(T)$ 时证明 $\log N\ll 1+\log n$。常数与 $d,t$ 无关。
+
+\page{2\quad 两组分块与非空条件}
+
+取固定整数 $h>14000 B$，置 $k=8h^3$，$b_0=2k+4$，$m=\lfloor n/b_0\rfloor$。以下令 $n$ 足够大，使
+\begin{equation}
+ m\ge 2(2h^3+2)h,\qquad
+ 2(km+1)+2m\le n,\qquad 2d\,r_t\le m^2.
+ \tag{3}
+\end{equation}
+前两条由定义成立。因 $n\le T$ 且 $dT\le2n^2$，由切比雪夫估计 $\pi(T)\ll T/\log T$ 得 $2dr_t\ll n^2/\log n$，所以第三条一致成立。
+
+取两两不交的 $J_1,J_2,X,Y\subseteq A$，大小依次为 $km+1,km+1,m,m$。分别在 $X,Y$ 中独立均匀取 $i,j$，记 $a=a_i,b=a_j$。先固定 $i,j$。对 $\nu=1,2$ 各作如下抽样。
+\begin{itemize}
+ \setlength\itemsep{2pt}
+ \item 在 $J_\nu$ 中固定一个必选下标 $g_\nu$。将余下 $km$ 个下标分成 $k$ 块，每块 $m$ 个。每块从不同子集和值组成的集合 $D$ 中等概率选一个值，允许空和。
+ \item 对 $A\setminus(J_\nu\cup\{i,j\})$ 中每个下标，用公平硬币决定是否选入。各个块和硬币相互独立。
+\end{itemize}
+令 $U_\nu$ 为 $t+a_{g_\nu}$ 加上以上所有抽样值。于是 $U_\nu,U_\nu+a,U_\nu+b,U_\nu+a+b$ 都是非空下标集产生的平移和。这一步保证即使 $t>0$，也无需把 $t$ 自身的素因子计入 $\cP_t$。
+
+\lbl{块内和值数}将一块按值从小到大排列。加入第 $s$ 项 $v$ 前的总和记为 $L$。此前至少有 $\lceil s/d\rceil-1$ 个不同的严格较小值 $w$，因为截至该项至少已有 $\lceil s/d\rceil$ 个不同值。$L+v$ 和各个 $L+v-w$ 均为大于 $L$ 的不同新和值。故
+\begin{equation}
+ |D|\ge1+\sum_{s=1}^m\lceil s/d\rceil\ge\frac{m^2}{2d}\ge r_t .
+ \tag{4}
+\end{equation}
+重复下标的选择可以不同，分布只对不同和值取均匀。例如一块为 $1,1,2$ 时，和值为 $0,1,2,3,4$，每个概率均为 $1/5$。和值 $2$ 可以用两种下标集实现，抽到它时固定选一种即可。这样既保证各块独立，也保证每个结果都对应真实的下标集。
+
+\page{3\quad 高度下界与有限卷积}
+
+固定 $i,j$，记 $H_\nu=\E H(a,b,U_\nu)$。对每个 $p\mid a$，若所有项均被 $p$ 整除，则由 (1) 有 $p\nmid U_\nu$。否则可选 $p\nmid a_v$。若 $v=j$，则 $p\nmid b$。其余情形中 $v\ne i,j$，又因 $J_1,J_2$ 不交，至少一组用独立硬币决定 $v$ 是否选入。固定其他选择后，至少一种结果使 $p\nmid U_\nu$。于是两组期望合起来，至少以 $1/2$ 的权重保留 $a$ 中该素数的全部指数。由于 $H\ge\log(a/g)$，且$\log(a/g)=\sum_{p\mid a}(v_p(a)-v_p(g))\log p$，每个加数非负。按素数相加得
+\[
+ \log a\le2(H_1+H_2).
+\]
+若 $N=t$ 或 $N\in\{a,b\}$，则分子 $U_\nu+a+b$ 至少为 $N$。其余情形取达到 $N$ 的下标，至少一组可用硬币将其选入。由于 $g\le a$，有 $\log N-\log a\le2(H_1+H_2)$。因此
+\begin{equation}
+ \log N\le4(H_1+H_2).
+ \tag{5}
+\end{equation}
+
+\lbl{卷积的能量损失}在有限加法群上，对概率分布 $f$ 定义
+\[
+ E(f)=\sum_x f(x)^2,\qquad \Delta_f(z)=\sum_x(f(x-z)-f(x))^2.
+\]
+对任一概率分布 $\mu$，展开平方并交换求和得
+\begin{equation}
+ 2\big(E(f)-E(f*\mu)\big)=\sum_{x,y}\mu(x)\mu(y)\Delta_f(x-y).
+ \tag{6}
+\end{equation}
+这也说明卷积不增加能量。若非空集合 $F$ 上均有 $\Delta_f(z)\le2\delta$，则自相关 $\sum_xf(x-z)f(x)\ge E(f)-\delta$。自相关非负，对所有 $z$ 的和为 $1$，从而
+\[
+ E(f)\le |F|^{-1}+\delta.
+\]
+若将 $F$ 换成 $h$ 重和集，平移差逐次相加，再用柯西不等式，得到 $\Delta_f$ 的上界至多放大 $h^2$ 倍。对两组和分布 $f_1,f_2$，逐项用 $2xy\le x^2+y^2$ 得
+\[
+ \max_z(f_1*f_2)(z)\le \tfrac12(E(f_1)+E(f_2)).
+\]
+附加独立项或固定平移不会增加最大点质量。下节分别在模素数幂和模素数的群上使用这些事实。
+\page{4\quad 两个浓度估计}
+
+\lbl{硬币和}设 $p\ge h$，模数为 $p^q$，$q\ge1$。若有至少 $2h^3$ 枚独立公平硬币系数模 $p^q$ 非零，则它们之和在任一剩余类的概率至多 $3/h$。
+
+取两组各 $h^3$ 枚这样的硬币。每组从点质量 $1$ 出发，逐次卷积。所有能量损失之和至多为 $1$，故有一步的损失至多 $h^{-3}$。设这一步之前的分布为 $f$，所加硬币的系数为 $z$。由 (6) 得 $\Delta_f(z)\le4h^{-3}$。因 $z$ 的加法阶至少为 $p$，$0,z,\ldots,(h-1)z$ 互异。这些平移的 $\Delta_f$ 均至多为 $4/h$。由第 3 节的自相关估计，$E(f)\le1/h+2/h$。后续能量只会下降，两组卷积后结论成立。
+
+\lbl{块的和}固定一种分块，记 $\mu_\ell$ 为从第 $\ell$ 块的不同和值中均匀抽取后模 $p$ 的分布，记
+\[
+ C_p=\frac1k\sum_{\ell=1}^k E(\mu_\ell).
+\]
+若 $C_p\le1/16$，则所有块的和模 $p$ 的每个点质量至多
+\begin{equation}
+ \frac1p+\frac{20C_p}{h}.
+ \tag{7}
+\end{equation}
+事实上，至少 $4h^3$ 个块的能量至多 $2C_p$。取其中两组各 $2h^3$ 块。每组第一步之后能量已至多为 $2C_p$，在剩余的 $2h^3-1$ 步中至少有一步损失至多 $2C_p/h^3$。以 $f$ 表示该步之前的分布，$\mu$ 表示此步的块分布。由 (6)，可固定 $y$ 使 $\sum_x\mu(x)\Delta_f(x-y)\le4C_p/h^3$。满足 $\Delta_f(x-y)\le8C_p/h^3$ 的 $x$ 至少占一半质量。
+
+记这些 $x-y$ 组成的集合为 $F$。由柯西不等式 $1/4\le |F| E(\mu)$，得 $|F|\ge1/(8C_p)\ge2$。柯西--达文波特定理给出
+\[
+ |hF|\ge\min(p,h(|F|-1)+1)\ge\min(p,h/(16C_p)).
+\]
+在 $hF$ 上有 $\Delta_f\le8C_p/h$。因此 $E(f)\le 1/p+16C_p/h+4C_p/h$，两组卷积即得 (7)。两个浓度估计均允许在其余随机量取定后使用。
+
+\page{5\quad 局部整除与高度上界}
+
+取一组分块，简记其抽样值为 $U$。现在对 $i,j$ 和所有抽样取平均。令 $\lambda=\min(v_p(a),v_p(b))$。若 $p\mid R$，则
+\begin{equation}
+ p^{\lambda+1}\mid U+v\qquad\text{对某个 }v\in\{0,a,b,a+b\}.
+ \tag{8}
+\end{equation}
+若 $v_p(U)<\lambda$，则四个分子在 $p$ 处的指数全等于 $v_p(g)$，约分后没有一个能被 $p$ 整除。否则 $v_p(g)=\lambda$，直接得到 (8)。
+
+\lbl{局部界}对每个 $p$ 都有
+\begin{equation}
+ \Prob(p\mid R)\le \1_{p<h}+\frac4p+\frac{208}{h}C_p.
+ \tag{9}
+\end{equation}
+设 $p\ge h$。若 $C_p\le1/16$，将 (8) 降至模 $p$，对四个值使用 (7)。若 $C_p>1/16$，称 $i$ 例外，当 $X$ 中赋值不超过 $v_p(a_i)$ 的下标至多为 $2h^3+2$ 个。按赋值排序，即便有相等项，例外数也至多为 $2h^3+2$。由 (3)，例外概率至多 $1/(2h)$，对 $j$ 同理。两者均正常时，取得较小赋值的一侧在排除所选下标后，至少有 $2h^3$ 枚系数模 $p^{\lambda+1}$ 非零的自由硬币。故概率至多 $1/h+4\cdot3/h=13/h\le208C_p/h$。
+
+\lbl{对素数求和}置 $L=\log((n+1)N)$。每个允许素数不超过 $(n+1)N$。对任一块独立抽取两次得到 $x,y$。若 $x\ne y$，所有使之同余的素数的对数之和至多 $\log|x-y|\le L$。若 $x=y$，粗界为 $r_tL$，而其概率是 $1/|D|\le1/r_t$。取期望并对块平均得 $\sum_{p\in\cP_t}C_p\log p\le2L$。
+
+又有 $\sum_{p\in\cP_t}(\log p)/p\ll1+\log n$。对 $p\le n^2$，用 $\lfloor n^2/p\rfloor\ge n^2/(2p)$ 和 $(n^2)!$ 的素因子分解。更大的 $p$ 用 $(\log p)/p$ 递减及 $r_t\le T\le n^2$。由 (2)、(9) 及 $R$ 的素因子都属于 $\cP_t$，
+\[
+ \E H_\nu\le B\big(1+h\log h+O(1+\log n)+416L/h\big).
+\]
+将两组的上界代入 (5)，右边 $\log N$ 的系数至多为 $3328B/h<1/2$。移项即得 $\log N\ll1+\log n$。
+
+\page{6\quad 截断重数与遗漏素数}
+
+记 $\cP=\cP_t$，$\mathcal M=\{p\le T:p\text{ 为素数},\ p\notin\cP\}$。固定奇素数 $p\in\mathcal M$。先移去 $p\mid a_i$ 的 $z_p$ 个下标，再按 $a_i^2\bmod p$ 分组。每组保留 $\min(d,M)$ 项，其中 $M$ 是组大小。记共保留 $m_p$ 项，删去 $e_p=n-m_p$ 项。
+
+将每组保留项分别放入第 $1,2,\ldots$ 层，一层至多取该组一项。第 $j$ 层的余数集记为 $B_j$，基数为 $b_j$。同层平方剩余互异且非零，$p$ 为奇数，因此 $B_j\cap(-B_j)=\varnothing$，$\sum_j b_j=m_p$。写 $\tau(b)=b(b+1)/2$。
+
+\lbl{各层的和值}若 $m_p>0$，第一层只取非空子集和，其他各层允许空和。由 Balandraud 定理 [2] 取 $\alpha=1,0$，所得集合的大小分别至少为
+\[
+ \min(p,\tau(b_1)),\qquad \min(p,1+\tau(b_j))\quad(2\le j\le d).
+\]
+这些集合非空，其和集不含 $-t$。否则有非空下标集使对应平移和被 $p$ 整除，矛盾。因此任何一层及任何前缀和集都不能覆盖全域。逐次使用柯西--达文波特定理得 $\sum_j\tau(b_j)<p$。若没有保留项，此式也成立。
+
+\lbl{离散不等式}设 $q=\lfloor n/d\rfloor$。由按每 $d$ 项分组求和及 $(b-q)(b-q-1)\ge0$，
+\[
+ T=(q+1)n-d\tau(q),\qquad (q+1)b\le\tau(b)+\tau(q).
+\]
+因此
+\[
+ T-(q+1)e_p=(q+1)\sum_j b_j-d\tau(q)\le\sum_j\tau(b_j)<p.
+\]
+特别地 $T-p\le(q+1)e_p$。这一步只依赖各层大小的总和。
+
+\lbl{扣除重复值}令 $J_p$ 为满足 $a_i\ne a_j$ 且 $a_i^2\equiv a_j^2\bmod p$ 的有序对数。某个大小为 $M>d$ 的组中，对于每个 $i$，至少有 $M-d$ 个 $j$ 与它的原值不同。该组对 $J_p$ 的贡献至少为 $M(M-d)\ge d(M-d)$。故
+\begin{equation}
+ d(T-p)\le(q+1)(dz_p+J_p).
+ \tag{10}
+\end{equation}
+相同原值之间的恒等碰撞没有计入，所以下一节用到的整数差全部非零。
+\page{7\quad 对数加权距离}
+
+对每个下标 $i$，整除 $a_i$ 的各素数的对数之和至多为 $\log N$。若 $a_i\ne a_j$，满足平方同余的各素数都整除 $|a_i^2-a_j^2|$，其对数和至多为 $2\log N$。所以
+\[
+ \sum_{p\in\mathcal M,\;p>2} z_p\log p\le n\log N,\qquad
+ \sum_{p\in\mathcal M,\;p>2} J_p\log p\le2n^2\log N .
+\]
+对 (10) 乘 $\log p$ 并求和。素数 $2$ 单独贡献至多 $T\log 2$。由
+\[
+ n\le T,\qquad \frac{n^2}{2d}\le T,\qquad
+ q+1\le1+\frac nd\le1+\sqrt{2T},
+\]
+以及第 5 节的高度界，存在绝对常数 $K>0$ 使
+\begin{equation}
+ \sum_{p\in\mathcal M}(T-p)\log p
+ \le T\log2+(q+1)(n+2n^2/d)\log N
+ \le K W^2 .
+ \tag{11}
+\end{equation}
+这里用到 $W^2=T^{3/2}\log T$。权重 $\log p$ 使得不同原值间的每一对至多贡献一个对数尺度的总量。
+
+\lbl{所需的短区间估计}令 $\vartheta(x)=\sum_{p\le x}\log p$。对每个固定实数 $D\ge1$，当 $T$ 足够大时，
+\begin{equation}
+ \vartheta(T)-\vartheta(T-W)\le3W,\qquad
+ \vartheta(T)-\vartheta(T-DW)\ge DW/2.
+ \tag{12}
+\end{equation}
+在纸面上可直接使用 Guth 与 Maynard [3] 的推论 1.3。取 $c=1$ 或 $D$，左端点 $x=T-cW\sim T$，长度 $cW=x^{3/4+o(1)}$，落在 $[x^{17/30+1/10},x^{0.99}]$ 内。区间内的素数个数渐近为 $cW/\log x$，其中每个素数的对数一致渐近于 $\log x$，故对应的加权和渐近于 $cW$。
+
+\lbl{形式化采用的推导}将 [4] 的证明项代入 [5]，取指数增量 $1/8$，得到 $\psi(x)=x+O(x^{5/8})$。再用 $0\le\psi(x)-\vartheta(x)\ll\sqrt{x}$。三个端点都在 $[T/2,T]$ 中，端点误差均为 $O(T^{5/8})=o(W)$，同样得到 (12)。两种推导使用同一个区间结论。
+
+\page{8\quad 从遗漏量到两个一致下界}
+
+将 $\mathcal M$ 分为 $p\le T-W$ 和 $T-W<p\le T$ 两部分。第一部分由 (11) 得到 $\sum\log p\le KW$，第二部分由 (12) 的上界得到 $\sum\log p\le3W$。所以
+\[
+ \sum_{p\in\mathcal M}\log p\le(K+3)W .
+\]
+其中 $p\le\sqrt T$ 的数至多 $\sqrt T$ 个，其余每个至少贡献 $\tfrac12\log T$。利用 $\log T\le4\sqrt T$，得到
+\[
+ \pi(T)-r_t\le|\mathcal M|
+ \le\sqrt T+2(K+3)\frac W{\log T}
+ \le(2K+8)\frac W{\log T}.
+\]
+取 $D=2K+8$。如果 $P_t<T-DW$，则 $(T-DW,T]$ 中的素数全部遗漏。由 (12) 中的下界，遗漏素数的对数和至少为 $DW/2=(K+4)W$，矛盾。
+
+\lbl{一致性}前面各阈值只依赖固定的绝对常数。因 $T\ge n$，可用同一个 $n_0$ 处理所有 $d,t$。还原公因子后素因子集合只会扩大。对 $2\le n<n_0$，尺度 $T$ 只取有限多个整数，且 $W>0$、$W/\log T>0$，故统一增大 $C$ 即可。定理证毕。\hfill$\square$
+
+\smline
+{\small
+\noindent{\zhb\color{sea}文献与证明来源}\par
+\noindent [1] L. Alpöge、匿名合作者与 Claude，四项方程，\href{https://math.mit.edu/~drew/alpoge-anon-claude/projects/12-four-term-equation/index.html}{工程 12，第 21 项及独立核验记录}。取其中的有理数域、指数 $7$ 特例。\par
+\noindent [2] É. Balandraud，\href{https://arxiv.org/pdf/1702.06419\#page=3}{有限素域上的加法定理，定理 4}。形式化采用 \href{https://github.com/tunaovul/balandraud-addition-palomar/tree/684851b893f410154f48696428acfe9ec54c9fa5}{tunaovul 的 Lean 证明}中含空和与非空和两个结论。\par
+\noindent [3] L. Guth 与 J. Maynard，\href{https://arxiv.org/pdf/2405.20552\#page=2}{狄利克雷多项式的新大值估计，推论 1.3}。仅用于纸面推导 (12)。\par
+\noindent [4] L. Alpöge、匿名合作者与 Claude，\href{https://math.mit.edu/~drew/alpoge-anon-claude/projects/14-l-function-zeros/index.html}{工程 14，2026 年 12 月 28 日补充核验的普通黎曼猜想命题}。\par
+\noindent [5] \href{https://github.com/rmorleysmith/fugue-formal-pnt/blob/ca6a301eba33a31aaa360a480320490aca1efddd/Ingham/Main.lean}{rmorleysmith 的素数定理误差界形式化}及其锁定的 \href{https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/c39a751132c88b6e8080b74c74023fd95b3d8be0}{PrimeNumberTheoremAnd}。只取其中关于 $\psi$ 的幂次误差。\par
+\noindent 问题背景见 Erdős、Sárközy 与 Stewart 的\href{https://uwaterloo.ca/pure-mathematics/sites/default/files/uploads/documents/j-london-math-soc-1994.pdf}{子集和素因子论文}及 Croot、Mao 与 Yip 关于\href{https://arxiv.org/abs/2603.14654}{希尔伯特立方体的研究}。\par
+\noindent OpenAI Codex 参与了文献调研、推导、形式化和撰写。本稿未经同行评审。}
+\end{document}
