@@ -4,7 +4,6 @@ Xinyi Yang · 组合数论 · Lean 4.34.1
 
 [中文论文](paper/article.pdf) · [LaTeX 源码](paper/article.tex) · [Lean 推导](One.lean) · [完整证书下载](https://github.com/YXY041209/Xinyi-Yang-Math-Cottage/releases/download/shifted-subset-sums-lean-4.34.1/solution.ndjson.zst) · [内核输出](verification/solution.lean34.txt) · [来源与许可](NOTICE.md)
 
-
 ## 定理
 
 给定 $n$ 个正整数，每个值最多出现 $d$ 次，其中 $n\ge 2$、$1\le d\le n$。从下标中任选一个非空子集，将对应项相加，再加同一个非负整数 $t$。同值而下标不同的项可以同时选取。记所有这些数的不同素因子总数为 $r_t$，最大素因子为 $P_t$。设
